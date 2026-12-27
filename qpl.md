@@ -83,6 +83,7 @@ QPL also appears easier to check. In a small experiment with four software engin
 * Ben Eyal, Moran Mahabi, Ophir Haroche, Amir Bachar, Michael Elhadad. [Semantic Decomposition of Question and SQL for Text-to-SQL Parsing](https://aclanthology.org/2023.findings-emnlp.910/). *Findings of EMNLP 2023*.
 * Ben Eyal, Amir Bachar, Ophir Haroche, Michael Elhadad. [Semantic Parsing for Complex Data Retrieval: Targeting Query Plans vs. SQL for No-Code Access to Relational Databases](https://arxiv.org/abs/2312.14798). arXiv, 2023.
 * Ben Eyal. [Text-to-SQL Parsing: Using Execution Plans as an Intermediate Language](https://beneyal.com/assets/docs/PhD_Thesis.pdf). PhD thesis, Ben-Gurion University, 2024.
+* Stas Rodov. [Semantic Parsing for Text-to-SQL with Temporal Semantics via Intermediary Language]({{ "/theses/stas-rodov-msc-2026.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2026.
 
 ### Citation
 
