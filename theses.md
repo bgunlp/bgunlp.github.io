@@ -44,10 +44,13 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Oren Hazai** (2006). Text Categorization using Lexical Chains
 * **Naama Ben-Mordecai** (2005). [Hebrew Named Entity Recognition]({{ "/archive/nlpproj/naama/Thesis.pdf" | relative_url }}) (in Hebrew)
 * **Ofer Biller** (2005). [Semantic Authoring for Multilingual Text Generation]({{ "/archive/nlpproj/pub/ofer-thesis.pdf" | relative_url }})
+* **Miki Tebeka** (2004). [Unsupervised Part-of-Speech Tagging of Hebrew by Transformation Learning]({{ "/theses/miki-tebeka-msc-2004.pdf" | relative_url }}) (in Hebrew)
 * **Gennadiy Lembersky** (2003). [Named Entity Recognition in Hebrew; Hebrew Multiword Expressions: Approaches and Recognition Methods]({{ "/theses/gennadiy-lembersky-msc-2003.pdf" | relative_url }}) (in Hebrew)
 * **Meni Adler** (2001). [A Markov Model for Tagging Hebrew Text]({{ "/theses/meni-adler-msc-2001.pdf" | relative_url }}) (in Hebrew)
 * **Reuven Yagel** (2000). A CORBA-based Testing Platform for Distributed Programming
 * **Barak Bar-Orion** (1999). An Optimizing Compiler for FUF
 * **Mark Kharitonov** (1999). [CFUF: A Fast Interpreter for the Functional Unification Formalism]({{ "/theses/mark-kharitonov-msc-1999.pdf" | relative_url }})
+* **Marina Markus** (1998). Development of Visual Languages
 * **Regina Barzilay** (1997). [Lexical Chains for Summarization]({{ "/archive/barzilay.pdf" | relative_url }})
 * **Yael Dahan Netzer** (1997). Design and Evaluation of a Functional Input Specification Language for the Generation of Bilingual Nominal Expressions (Hebrew/English)
+* **Rinat Gedalia** (1997). Automatic Business Letter Composition
