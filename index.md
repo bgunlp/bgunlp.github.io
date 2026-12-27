@@ -16,6 +16,7 @@ We are the Natural Language Processing group at the Department of Computer Scien
 
 ### Publications
 * [Publications since 2018]({{ "/publications/" | relative_url }})
+* [Completed PhD and MSc theses]({{ "/theses/" | relative_url }})
 * [Michael Elhadad on Google Scholar](https://scholar.google.com/citations?user=Is0pLz0AAAAJ)
 
 ### Links
