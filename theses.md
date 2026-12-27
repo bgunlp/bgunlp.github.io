@@ -15,7 +15,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Raphael Cohen** (2012). [Towards Understanding of Medical Hebrew]({{ "/archive/nlpproj/pub/RaphaelCohenThesis.pdf" | relative_url }})
 * **Yoav Goldberg** (2011). [Automatic Syntactic Processing of Modern Hebrew]({{ "/archive/nlpproj/pub/yoav-phd.pdf" | relative_url }})
 * **Meni Adler** (2007). [Hebrew Morphological Disambiguation: An Unsupervised Stochastic Word-based Approach]({{ "/archive/nlpproj/pub/meni-thesis.pdf" | relative_url }})
-* **Yael Netzer** (2005). Semantic Authoring for Blissymbols Augmentative Communication Using Multilingual Text Generation
+* **Yael Netzer** (2006). [Semantic Authoring for Blissymbols Augmented Communication Using Multilingual Text Generation]({{ "/theses/yael-netzer-phd-2006.pdf" | relative_url }})
 
 ### MSc
 
