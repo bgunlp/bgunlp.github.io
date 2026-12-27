@@ -33,7 +33,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Asi Sheffer** (2018). [Natural Language Object Retrieval with Cross Domain Normalization]({{ "/theses/asi-sheffer-msc-2018.pdf" | relative_url }})
 * **Tal Achimeir** (2016). [Matching Noun-Phrases to Image Labels in the Context of a Domestic Robot]({{ "/theses/tal-achimeir-msc-2016.pdf" | relative_url }})
 * **Tal Baumel** (2014). [Query Chain Focused Summarization]({{ "/archive/nlpproj/pub/Tal_Msc.pdf" | relative_url }})
-* **Masha Igra** (2013). [Use of LDA Topics in Aspect and Sentiment Analysis]({{ "/theses/masha-igra-msc-2013.pdf" | relative_url }}) (in Hebrew)
+* **Masha Igra** (2013). [Use of LDA Topics in Aspect and Sentiment Analysis]({{ "/theses/masha-igra-msc-2013.pdf" | relative_url }})
 * **Gabriel Stanovsky** (2012). [A Study in Hebrew Paraphrase Identification]({{ "/archive/nlpproj/paraphrase/Thesis.pdf" | relative_url }})
 * **Iddo Aviram** (2012). [Effective Topics Models for Query Retrieval Task and Redundant Corpora]({{ "/archive/nlpproj/pub/iddo.pdf" | relative_url }})
 * **Eran Tomer** (2012). [Automatic Hebrew Text Vocalization]({{ "/archive/nlpproj/hebrew-vocalization/resources/main.pdf" | relative_url }})

@@ -83,5 +83,7 @@ Clinicians often copy text from earlier notes into new ones. We measured redunda
 
 ### Theses
 
+* Rina Galperin. [Cross-Lingual UMLS Named Entity Linking]({{ "/theses/rina-galperin-msc-2021.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2021.
+* Yonatan Bitton. [Natural Language Processing in Healthcare]({{ "/theses/yonatan-bitton-msc-2020.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2020.
 * Raphael Cohen. [Towards Understanding of Medical Hebrew]({{ "/archive/nlpproj/pub/RaphaelCohenThesis.pdf" | relative_url }}). PhD thesis, Ben-Gurion University, 2012.
 * Iddo Aviram. [Effective Topics Models for Query Retrieval Task and Redundant Corpora]({{ "/archive/nlpproj/pub/iddo.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2012.
