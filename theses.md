@@ -26,7 +26,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Tair Hakman** (2022). [Scene-Graph GQA: Comparing Visual QA with Images and Structural Scene Descriptions]({{ "/theses/tair-hakman-msc-2022.pdf" | relative_url }})
 * **Yarin Kuper** (2022). [Detecting Infelicitous Questions in VQA]({{ "/theses/yarin-kuper-msc-2022.pdf" | relative_url }})
 * **Rina Galperin** (2021). [Cross-Lingual UMLS Named Entity Linking]({{ "/theses/rina-galperin-msc-2021.pdf" | relative_url }})
-* **Yonatan Bitton** (2020). Natural Language Processing in Healthcare
+* **Yonatan Bitton** (2020). [Natural Language Processing in Healthcare]({{ "/theses/yonatan-bitton-msc-2020.pdf" | relative_url }}) (co-advised by Eitan Bachmat)
 * **Matan Eyal** (2018). [Question Answering as an Automatic Summarization Evaluation Metric]({{ "/archive/nlpproj/pub/matan-msc.pdf" | relative_url }})
 * **Dan Schulman** (2018). [Recognizing and Generating Natural Language Referring Expressions in Images]({{ "/theses/dan-schulman-msc-2018.pdf" | relative_url }})
 * **Ben Eyal** (2018). [Building a Hebrew FrameNet Lexical Resource from Parallel Movie Subtitles]({{ "/theses/ben-eyal-msc-2018.pdf" | relative_url }})
