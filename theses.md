@@ -57,3 +57,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Regina Barzilay** (1997). [Lexical Chains for Summarization]({{ "/archive/barzilay.pdf" | relative_url }})
 * **Yael Dahan Netzer** (1997). [HUGG - Unification-based Grammar for the Generation of Hebrew Noun Phrases: Design and Evaluation of a Functional Input Specification Language for the Generation of Bilingual Nominal Expressions (Hebrew/English)]({{ "/theses/yael-netzer-msc-1997.pdf" | relative_url }}) (in Hebrew)
 * **Rinat Gedalia** (1997). Automatic Business Letter Composition
+
+### Michael Elhadad's PhD thesis
+
+* **Michael Elhadad** (1993). [Using Argumentation to Control Lexical Choice: A Functional Unification Implementation]({{ "/theses/michael-elhadad-phd-1993.pdf" | relative_url }}) (Columbia University)
