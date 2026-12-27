@@ -8,6 +8,7 @@ We are the Natural Language Processing group at the Department of Computer Scien
 ### Projects
 * [QPL: Query Plan Language]({{ "/qpl/" | relative_url }}): a modular alternative to SQL as the target language for text-to-SQL parsing. Includes the Spider-QPL dataset, code and models.
 * [Hebrew semantic role labeling](https://github.com/bgunlp/hebrew_srl): a Hebrew FrameNet-style lexical resource built from parallel movie subtitles.
+* [FUF and SURGE]({{ "/fuf/" | relative_url }}): a text generation system in Common Lisp, with a large syntactic realization grammar of English.
 
 ### Publications
 * [Publications since 2018]({{ "/publications/" | relative_url }})
