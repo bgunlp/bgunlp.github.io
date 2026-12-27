@@ -19,6 +19,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 
 ### MSc
 
+* **Eden Afouri** (2026). [Reinforcement Learning for Schema-Grounded Question Decomposition in Text-to-SQL]({{ "/theses/eden-afouri-msc-2026.pdf" | relative_url }})
 * **Stas Rodov** (2026). [Semantic Parsing for Text-to-SQL with Temporal Semantics via Intermediary Language]({{ "/theses/stas-rodov-msc-2026.pdf" | relative_url }})
 * **Amir Bachar** (2024). [Text-To-SQL Parsing with an Ensemble of Intermediate Target Languages]({{ "/theses/amir-bachar-msc-2024.pdf" | relative_url }})
 * **Moran Mahabi** (2024). [Text-to-SQL with Semantic Decomposition and Recursive Composition]({{ "/theses/moran-mahabi-msc-2024.pdf" | relative_url }}) (The Open University of Israel, co-advised by Oren Barkan)
