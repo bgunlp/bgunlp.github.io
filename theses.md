@@ -53,7 +53,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Reuven Yagel** (2000). A CORBA-based Testing Platform for Distributed Programming
 * **Barak Bar-Orion** (1999). An Optimizing Compiler for FUF
 * **Mark Kharitonov** (1999). [CFUF: A Fast Interpreter for the Functional Unification Formalism]({{ "/theses/mark-kharitonov-msc-1999.pdf" | relative_url }}) ([demo]({{ "/cfuf/" | relative_url }}), [GitHub](https://github.com/melhadad/cfuf))
-* **Marina Markus** (1998). Development of Visual Languages
+* **Marina Markus** (1998). Development of Visual Languages (related paper: [A General Visualization Engine for Search Algorithms]({{ "/theses/marina-markus-visualization-1996.pdf" | relative_url }}), draft, 1996)
 * **Regina Barzilay** (1997). [Lexical Chains for Summarization]({{ "/archive/barzilay.pdf" | relative_url }})
 * **Yael Dahan Netzer** (1997). [HUGG - Unification-based Grammar for the Generation of Hebrew Noun Phrases: Design and Evaluation of a Functional Input Specification Language for the Generation of Bilingual Nominal Expressions (Hebrew/English)]({{ "/theses/yael-netzer-msc-1997.pdf" | relative_url }}) (in Hebrew)
 * **Rinat Gedalia** (1997). Automatic Business Letter Composition
