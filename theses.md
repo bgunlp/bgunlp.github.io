@@ -41,7 +41,7 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Iddo Aviram** (2012). [Effective Topics Models for Query Retrieval Task and Redundant Corpora]({{ "/archive/nlpproj/pub/iddo.pdf" | relative_url }})
 * **Eran Tomer** (2012). [Automatic Hebrew Text Vocalization]({{ "/archive/nlpproj/hebrew-vocalization/resources/main.pdf" | relative_url }})
 * **Yoni Lev** (2011). [Statistics-Based Methods for Errors Detection and Correction in Modern Hebrew]({{ "/theses/yoni-lev-msc-2011.pdf" | relative_url }})
-* **Ziv Ben-Eliahu** (2009). Composite Business Process Models with Error Handling using BPMN
+* **Ziv Ben-Eliahu** (2009). Composite Business Process Models with Error Handling using BPMN (related paper: [Semantic Business Process for Improved Exception Handling]({{ "/theses/ziv-ben-eliahu-bpm-2009.pdf" | relative_url }}))
 * **Nadav Binnun** (2009). Generation of Crossword Problems
 * **David Gabay** (2008). [Authorship Attribution in Modern Hebrew]({{ "/theses/david-gabay-msc-2008.pdf" | relative_url }}) (in Hebrew)
 * **Oren Hazai** (2006). Text Categorization using Lexical Chains
