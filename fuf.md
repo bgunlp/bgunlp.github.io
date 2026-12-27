@@ -217,3 +217,4 @@ FUF and SURGE are copyright 1987–2027 Michael Elhadad and released under the [
 * Michael Elhadad, Kathleen McKeown, Jacques Robin. [Floating Constraints in Lexical Choice](https://aclanthology.org/J97-2001/). *Computational Linguistics* 23(2), 1997.
 * Michael Elhadad. [Types in Functional Unification Grammars](https://aclanthology.org/P90-1020/). *ACL 1990*.
 * Michael Elhadad. [Using Argumentation to Control Lexical Choice: A Functional Unification Implementation]({{ "/theses/michael-elhadad-phd-1993.pdf" | relative_url }}). PhD thesis, Columbia University, 1993.
+* Jacques Robin. [Revision-Based Generation of Natural Language Summaries Providing Historical Background: Corpus-Based Analysis, Design, Implementation and Evaluation](https://doi.org/10.7916/D83203ZF). PhD thesis, Columbia University, 1994.
