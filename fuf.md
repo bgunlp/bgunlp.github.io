@@ -207,6 +207,12 @@ All 646 SURGE tests pass with SBCL 2.6.11. A few tests of the older FUF example 
 
 For a more comfortable environment, use Emacs with [SLIME](https://slime.common-lisp.dev/), which you can install through [Quicklisp](https://www.quicklisp.org/beta/). Start Lisp with `M-x slime`, then enter the same commands as above.
 
+### CFUF, a faster interpreter
+
+CFUF is a C++ implementation of FUF by Mark Kharitonov, embedded in a Scheme interpreter. It was updated in December 2026 to build on current Mac and Linux systems. It runs the 1999 version of SURGE, typically 4 to 6 times faster than FUF on SBCL, though FUF handles a few inputs that CFUF does not.
+
+[Demo and explanations]({{ "/cfuf/" | relative_url }}) · [GitHub](https://github.com/melhadad/cfuf) · [Thesis]({{ "/theses/mark-kharitonov-msc-1999.pdf" | relative_url }}) (PDF)
+
 ### License
 
 FUF and SURGE are copyright 1987–2027 Michael Elhadad and released under the [MIT License](https://github.com/melhadad/fuf/blob/master/LICENSE).
