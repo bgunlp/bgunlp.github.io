@@ -1,0 +1,266 @@
+<HTML>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<link rel="stylesheet" href="/archive/nlpproj/nlp.css" type="text/css" media="all"> 
+<title>BGU NLP - LemLDA: an LDA Package for Hebrew</title> 
+</head>
+
+<BODY>
+<h1>BGU NLP - LemLDA: an LDA Package for Hebrew</h1>
+<h2>Meni Adler, Raphael Cohen, Yoav Goldberg and Michael Elhadad</h2>
+<h3>July 2011</h3>
+<h4>Last Updated Jan 2019 - Ported to Python 3.7 (Michael Elhadad)</h4>
+
+<p>LemLDA is a topic modeling software package that implements 
+<a href="http://en.wikipedia.org/wiki/Latent_Dirichlet_allocation">Latent Dirichlet Allocation (LDA)</a> for Hebrew.
+
+<hr>
+<ol>
+<li><a href="#license">License</a>
+<li><a href="#download">Download</a>
+<li><a href="#installation">Installation</a>
+<li><a href="#exploration">Topic and Corpus Exploration</a>
+<li><a href="#test">Test Data</a>
+</ol>
+<hr>
+
+
+<p>
+The package is based
+on <a href="http://www.arbylon.net/projects/">Heinrich's java
+implementation</a> of collapsed Gibbs sampling with an extra variable
+to model the generative nature of lemmas in Hebrew.
+
+<p>
+LemLDA is based on preprocessing with the Morphological Disambiguator (Tagger) by Adler et al.:
+<ul>
+<li>Meni Adler and Michael Elhadad,
+<i>An Unsupervised Morpheme-Based HMM for Hebrew Morphological Disambiguation</i>, ACL 2006
+<a href="https://aclanthology.org/P06-1084/">pdf</a>.
+
+<li>Meni Adler, Yoav Goldberg, David Gabay and Michael Elhadad, 
+<i>Unsupervised Lexicon-Based Resolution of Unknown Words for Full Morphological Analysis</i>, ACL 2008
+<a href="https://aclanthology.org/P08-1083/">pdf</a>
+
+<li>Yoav Goldberg, Meni Adler and Michael Elhadad, 
+<i>EM Can Find Pretty Good HMM POS-Taggers (When Given a Good Start)</i>, ACL 2008
+<a href="https://aclanthology.org/P08-1085/">pdf</a>
+</ul>
+
+The tagger itself relies on the lexicon and morphological analyzer
+from the <a href="http://www.mila.cs.technion.ac.il/mila/eng/index.html">Mila
+Knowledge Center</a>.
+
+
+<a name="license"></a>
+<h3>License</h3>
+
+LemLDA is distributed under a GPL license.</p>
+
+<pre>
+    LemLDA is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    See the <a href="http://www.gnu.org/licenses/">GNU General Public License</a>.
+</pre>
+
+
+<a name="download"></a>
+<h3>Download</h3>
+
+The following archive includes all necessary software to use LemLDA: 
+<a href ="https://github.com/bgunlp/bgunlp.github.io/releases/download/archive-packages/lemlda.zip">LemLDA</a>
+(125MB - about 500MB unzipped).
+
+The prerequisites are java and python (it has been tested with Java 1.8 and Python 3.7).
+
+
+<a name="installation"></a>
+<h3>Installation</h3>
+
+These instructions were tested on Linux and Windows.<br>
+
+<ol>
+<li>Install LemLDA</b><br>
+<pre>
+wget http://www.cs.bgu.ac.il/~elhadad/nlpproj/lemlda.zip
+unzip lemlda.zip
+</pre>
+</li>
+
+<li>Tag your corpus
+<pre>
+% cd tagger
+% tag 
+
+Usage:    tag [corpusIn] [corpusOut]
+Example:  tag ..\corpus ..\corpusTagged
+-
+    This will iterate over text files found in [corpusIn]
+    and perform morphological tagging on each file.
+    The tagged files will be placed in [corpusOut] in the format
+    of one word per line followed by a number which is a compact encoding as
+    a bitmask of the tag.  The tag includes the Part of speech of the word,
+    its segmentation (in case of prefixes like ha- and bklm, mshvklv) and
+    its morphological properties (number, gender, tense, person etc).
+    The tagged files are encoded in UTF8.
+-
+java must be in your path.
+
+% tag ..\corpus ..\corpusTagged
+</pre>
+</li>
+
+<li><b>NOTE ON TOKENIZATION</b>: there may be problems when running the tag command on Hebrew text which contains
+parentheses and non-Hebrew characters.  These would appear with errors of this type:
+<pre>
+java.lang.StringIndexOutOfBoundsException: String index out of range: -83
+</pre>
+If this happens, you should pre-process your text using the following tokenizer before you apply the tag command:
+<a href="hebtokenizer.html">hebtokenizer</a>.
+</li>
+
+<li>Generate the LDA input:
+At this stage, we filter the words in the corpus based on their part of speech 
+and add vocalization (nikud) to the words to ease topic-based document exploration.
+
+<pre>
+% dot
+Usage:    dot [corpusTagged] [corpusTaggedDotted] [model:-token/-word/-lemma]
+Example:  dot ..\corpusTagged ..\corpusTaggedDotted -lemma
+-
+    This will iterate over text files found in [corpusTagged]
+    and add vocalization (nikud) to each tagged word in each file.
+    The dotted files will be placed in [corpusTaggedDotted] in the format
+    of one word per line followed by its vocalized version.
+    The dotted files are encoded in UTF8.
+-
+    The files in corpusTagged must have been produced by tag.
+-
+    The model can be either: -token, -word or -lemma
+    If your text can be reasonably well handled by the tagger use -lemma, 
+    otherwise choose -token
+-
+java must be in your path.
+
+% dot ..\corpusTagged ..\corpusTaggedDotted -token
+</pre>
+</li>
+
+<li>Build LDA model
+
+<pre>
+% cd lemlda-0.1
+
+[Linux]
+% make train TOPICS= &lt;topic number&gt; DOCS_DIR=&lt;in directory&gt;  DOCS_PAT=&lt;input files pattern&gt; OUT=&lt;out&gt;
+
+[Windows]
+% train 
+
+Usage:    train [topics] [docsDir] [outPath]
+Example:  train 5 ..\corpusTaggedDotted ..\lda\model
+- java and python must be in your path.
+- topics is the desired number of topics to be learned by the LDA algorithm.
+- docsDir must be a full path where the documents encoded in UTF8 must be located.
+  train will iterate over files with extension txt.
+  The files must have been tagged and dotted using tag and dot.
+- outPath must be a full path to a file (for example model).
+  train will generate several files in this folder whose name starts with the prefix given.
+  for example model.dat, model.doc etc.
+-
+
+% train 5 ..\corpusTaggedDotted ..\lda\model
+
+</pre>
+
+where:
+<ol>
+<li>&lt;topic number&gt;  Number of topics to be extracted from the text
+<li>&lt;in directory&gt;  The input directory generated by dot above
+<li> &lt;input files pattern&gt; The pattern of the input files name - default *.txt
+<li> &lt;out&gt; Path to an output model (default 'model')
+</ol>
+
+There are other parameters in the makefile or bat file (have a look at them), specifically, you could play with alpha, beta, gamma: look at comment.
+</li>
+
+<li>Launch a Web server to explore topics:
+
+<pre>
+
+[Linux]
+% python python/result_browser.py 8080 &lt;model&gt;
+
+[Windows]
+% browse 
+Usage:    browse [modelPath] [port]
+Example:  browse ..\lda\model 8080
+-
+    This lauches an HTTP server that allows you to browse the documents
+    in your corpus by topic and the topics.
+-
+- modelPath refers to a model created by "train".
+  It must point to a path with the prefix name of the model.
+- port is the TCP port on which the web browser will listen.
+-
+python must be in your path.
+-
+% browse ..\lda\model 8080
+Consult http://localhost:8080/topics/
+http://0.0.0.0:8080/
+</pre>
+</li>
+</ol>
+
+(Pay attention that the last "/" must be present in the URL.)
+
+<a name="exploration"></a>
+<h3>Topic and Corpus Exploration</h3>
+
+The generated topics can now be explored in a Web browser at http://localhost:8080/topics/
+You can define a query and get relevant documents by: http://localhost:8080/query/ 
+for example, query on דם: http://localhost:8080/query/דם
+<p>
+
+The topic exploration proceeds as follows:
+
+<ol>
+<li>Browse the list of learned topics:
+<p>
+<img src="topics1.png">
+
+<li>List the documents in which a topic is activated:
+<p>
+<img src="topics2.png">
+
+<li>View the topics associated to a specific document:
+<p>
+<img src="topics3.png">
+<p>
+Note that when viewing the document, you only see the words that have been kept 
+for indexing by the LDA model (when running the dot script above).  In this example,
+we only see words tagged as nouns.
+</ol>
+
+<a name="test"></a>
+<h3>Test Data</h3>
+
+The package contains about 50 small text files in Hebrew from the Infomed corpus in the
+eHealth domain.  
+
+<p>
+<p>
+<hr> 
+<i>Last modified 14 Jan 2019</i> 
+
+<br>
+</HTML>
+</BODY>
+

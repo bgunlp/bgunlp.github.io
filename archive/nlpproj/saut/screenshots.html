@@ -1,0 +1,35 @@
+<html>
+<head></head>
+<body>
+<h2>Views in SAUT</h2>
+Here is a screenshot of the SAUT system, with a short explenation afterwards regarding each window's functionality.
+<IMG id="IMG1" alt="" src="views.jpg" >
+<ul>
+<li><b>Input Window</b> - here the user composes the documetnt.</li>
+<li><h4>Natural Language Feedback Text View</h4> - every change the user makes, in the input window, can be viewed using this natural language text line, generated simultaneously. 
+it does not go under any filters, and it should contain the hole information included in the current generated expression up to this point(unlike the generated document).</li>
+<li><b>Conceptual Graphs Feedback view</b> - the same direct feedback is provided here, only in the syntax of conceptual graphs(linear form), for users which are familiar with this formalism.</li>
+<li><b>Generated Documetnt in Natural Language</b> - this view is updated as the user inserts a new expression. The system generates a natural language document. The document is different from the
+feedback text, it runs trough some typical NLG(Natural Language Generation) process to supply a more fluent and concise text.</li>
+<li><b>Local Context View</b> - here we can see the last referred objects in some categories, this information uses the document generation, for deciding when to generate an anaphoric referring expression.</li>
+<li><b>Global Context View</b> - in this view, you can see a list of objects known to the system at current time. they are ordered in folders by their types. the user can click, and the related input string will be marked
+at the input window, or adding a reference by double clicking the object.</li>
+</ul>
+<h2>Simple Expression Example</h2>
+In the next images, you can see the screen state after the user has entered the expression - "the big dog eats two fishes".
+<br>
+On this image, you can see the intellisense, and the tool tip mechanisms in actions.
+<br>
+<IMG id="Img2" alt="" src="simple1.jpg" >
+<br>
+<br>
+On this one, you can see the state of all views in the system after entering this expression. 
+<br>
+<IMG id="Img4" alt="" src="simple2.jpg" >
+<br>
+
+<h2>A Recipe Document Example</h2>
+Here is the state of the system at the end of entering some recipe.
+<IMG id="Img3" alt="" src="recipe.jpg" >
+</body>
+</html>

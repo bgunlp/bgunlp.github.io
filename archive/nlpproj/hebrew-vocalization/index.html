@@ -1,0 +1,90 @@
+﻿<!doctype html>
+
+<TITLE>Hebrew Automatic Vocalization</TITLE>
+
+<head>
+<script src="https://code.jquery.com/jquery-1.9.0.js"></script>
+<script src="https://code.jquery.com/ui/1.10.0/jquery-ui.js"></script>
+<LINK REL ="stylesheet" TYPE="text/css" HREF="skins/skin.css">
+<LINK REL ="stylesheet" TYPE="text/css" HREF="https://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css">
+
+</head>
+
+<body>
+
+<pre><h2>Hebrew Automatic Vocalization</h2></pre>
+<div class=seperator></div>
+
+<div class=about>
+	<h3>About</h3>
+	<span>
+		<p style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%;margin-top: 0px;'>
+			The resources and code presented here were developed during the M.Sc. research made by Eran Tomer 
+			advised by <a href="http://www.cs.bgu.ac.il/~elhadad">Prof. Michael Elhadad</a> at the Department of Computer Science, Ben-Gurion University.<br/>
+			In addition, this work could not have been completed without the kind help and advisement of Prof. Jacob Ben Tulila, Dr. Meni Adler and Dr. Yoav Goldberg.
+		</p>
+	</span>
+</div>
+<div class=seperator></div>
+<div style="height:312px">
+<div class="left-div">
+	<h3>The Research</h3>
+	<div>
+		<p style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%;margin-top: 0px;'>
+			Written Hebrew involves an exceptionally high ambiguity rate due to the lack of vowel markings in the vast majority of modern Hebrew texts.
+			In this research we aim to implement tools and resources that may be used to enhance the capabilities of many Hebrew NLP related systems as automatic vowel restoration, 
+			Text-to-Speech systems and more. This work focuses on handling verbs which have the most complex morphology and vocalization mechanisms of all parts of speech in Hebrew. 
+		</p>
+		<p style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'>
+			During this work we developed a comprehensive generation mechanism, which produces vocalized
+			and morphologically tagged Hebrew verbs given a non-vocalized verb in base-form and an
+			indication of which pattern the verb follows.
+			Next, we addressed the task of automatically segmenting vocalized words into syllables. 
+			We implemented two algorithms for syllable segmentation representing different approaches.
+			Last, we implemented two classification mechanisms; the first classifies base-forms into corresponding Hebrew patterns. 
+			The second classifies base-forms into a corresponding, specific inflection table.
+		</p>
+	</div>
+</div>
+
+</div>	
+<div class=seperator></div>
+
+<div class=links-and-video>
+	<div class=left-div>
+		<h3>Links</h3>
+
+		<ul type=circle>
+			<li> Thesis work: </li>
+			<ul type=circle>
+				<li> MSc thesis work: <a href="resources/main.pdf">pdf</a> </li>
+				<li> Thesis presentation: <a href="resources/Automatic Hebrew Vocalization.pptx">ppt</a> </li>
+			</ul>
+		</ul>
+
+		<ul type=circle>
+			<li> Resources created through our work: </li>
+			<ul type=circle>		
+				<li> Corpus of vocalized and morphologically tagged verb inflections along with a corresponding inflection table: <a charset="utf-8" href="resources/Inflected verbs Extended.txt">txt</a></li>
+				<li> Corpus of vocalized verb inflections segmented to syllables - following Rabi-Behor's heuristic: <a charset="utf-8" href="resources/Syllabled Inflected Verbs By Heuristic.txt">txt</a></li>
+				<li> Corpus of vocalized verb inflections segmented to syllables - following our string matching algorithm: <a charset="utf-8" href="resources/Syllabled Inflected Verbs By BaseForm.txt">txt</a></li>
+				<li> Corpus of vocalized Hebrew songs: <a charset="utf-8" href="resources/Zamareshet songs.txt"> txt </a></li>
+					<ul>
+						<li>Gathered from  <a href="http://www.zemereshet.co.il/">Zemereshet</a> </li>
+					</ul>
+				<li> A Jar file that enables appling the core functionalities implemented during my thesis: <a href="https://github.com/bgunlp/bgunlp.github.io/releases/download/archive-packages/hebrew-vocalization-jar.rar"> rar </a></li>
+					<ul>
+						<li>Run the run.bat file and read the readme.txt that will be created</li>
+					</ul>
+			</ul>
+		</ul>
+	</div>
+
+	<div>
+		<h2><a name="warning"> Warning - missing vocalization might get you killed! </a></h2>
+		<object style="height: 328px; width: 480px"><param name="movie" value="http://www.youtube.com/v/Br34jbZa4iE?version=3&feature=player_detailpage"><param name="allowFullScreen" value="true"><param name="allowScriptAccess" value="always"><embed src="http://www.youtube.com/v/Br34jbZa4iE?version=3&feature=player_detailpage" type="application/x-shockwave-flash" allowfullscreen="true" allowScriptAccess="always" width="480" height="298"></object>
+	</div>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,280 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+   <TITLE>Test Set for Automatic Summarization Techniques</TITLE>
+   <META NAME="Author" CONTENT="Regina Barzilay and Michael Elhadad">
+</HEAD>
+<BODY>
+
+<FONT COLOR="#9400D3">
+<h1>Test Set for Summarization Techniques</h1>
+</FONT>
+<h2>Regina <A HREF="mailto:regina@cs.bgu.ac.il">Barzilay</A> and 
+Michael <A HREF="http://www.cs.bgu.ac.il/~elhadad">Elhadad</A></h2>
+
+
+<P>
+
+This page provides the result of our experiments in developing text summarizing
+algorithm using <strong>lexical chains</strong>.  The specific technique used
+here is described in <A
+HREF="/archive/lexical-chains.pdf">Using Lexical Chains
+for text Summarization</A> (Regina Barzilay and Michael Elhadad, in Proceedings
+of the Intelligent Scalable Text Summarization Workshop (ISTS'97), ACL, Madrid,
+1997).  A more detailled description is presented in Regina Barzilay's <a
+href="/archive/barzilay.pdf">MSc thesis</a>.  Detailled
+evaluation of the method is available in <a
+href="/archive/summarization-evaluation.pdf">Summarization
+Evaluation Methods: Experiments and Analysis</a> (Jing, Barzilay, McKeown and
+Elhadad, <i>AAAI Symposium on Intelligent Summarization</i>, March 23-25, 1998,
+Stanford University, CA).
+
+<P>For each text,we give the results of 3 variants
+of our algorithm and the intermediate data showing segmentation
+and lexical chains in a visual manner.  The results include the following
+information: 
+<ul>
+<li> The text of the summary.
+<li> The position of the extracted sentences in the original text.
+<li> The position of the segment boundaries identified by our segmentation
+     algorithm. 
+<li> The list of lexical chains identified in the text with their score.
+<li> For each lexical chain, its visual rendering as a graph, the
+     distribution of the lexical items belonging to the chain in the 
+     original text and the senses (synset) identified in WordNet for 
+     each lexical item.
+</ul>
+
+Note that the algorithm also identifies noun-compounds using a shallow
+grammar of English.  Noun-compounds are identified with their heads in the
+search for lexical relations in WordNet.  
+
+All the results are obtained using 
+<A HREF="http://clarity.princeton.edu:80/~wn/">WordNet 1.5</A>.
+
+<h2>Text 1: <A HREF="summary-test/scien6/text.html">Testing.Testing</A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/scien6/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/scien6/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/scien6/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/scien6/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+
+<h2>Text 2: <A HREF="summary-test/net/text">The cutting edge</A> </h2>
+(Los Angeles Times 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/net/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/net/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/net/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/net/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 3: <A HREF="summary-test/econom4/text.html">Partying post-op</A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/econom4/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/econom4/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/econom4/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/econom4/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 4: <A HREF="summary-test/econom6/text.html">A shortage of sirs</A>
+</h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/econom6/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/econom6/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/econom6/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/econom6/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+
+<h2>Text 5: <A HREF="summary-test/fundament1/text.html">What Does
+ Fundamentalism Really Mean?</A> </h2> (The Islamic Harold 95)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/fundament1/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/fundament1/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/fundament1/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/fundament1/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 6: <A HREF="summary-test/medic/text.html">Handing out the rations</A>
+</h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/medic/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/medic/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/medic/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/medic/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 7: <A HREF="summary-test/econom2/text.html">Water on the moon</A>
+</h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/econom2/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/econom2/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/econom2/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/econom2/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+
+<h2>Text 8: <A HREF="summary-test/scien10/text">A Discerning Eye</A> </h2>
+(Scientific American 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/scien10/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/scien10/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/scien10/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/scien10/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 9: <A HREF="summary-test/scien9/text">Attack of the Killer Neutrinos</A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/scien9/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/scien9/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/scien9/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/scien9/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 10: <A HREF="summary-test/econom7/text.html">Amateur night</A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/econom7/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/econom7/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/econom7/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/econom7/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 11: <A HREF="summary-test/dolly/text.html">Hello,Dolly</A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/dolly/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/dolly/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/dolly/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/dolly/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+
+<h2>Text 12: <A HREF="summary-test/econom1/text">The weirdest computer of all
+</A> </h2> (The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/econom1/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/econom1/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/econom1/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/econom1/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 13: <A HREF="summary-test/drago10/text.html"> News
+</A> </h2> (Reuters 97)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/drago10/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/drago10/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/drago10/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/drago10/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 14: <A HREF="summary-test/sugar/text.html"> What boys and girls are made of </A> </h2> (The Economist 97)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/sugar/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/sugar/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/sugar/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/sugar/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 15: <A HREF="summary-test/ech0/text.html"> Quantum computer </A> </h2>
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/ech0/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/ech0/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/ech0/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/ech0/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 16: <A HREF="summary-test/scien4/text"> Pressure  </A> </h2>
+ (Scientific American 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/scien4/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/scien4/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/scien4/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/scien4/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 17: <A HREF="summary-test/nhs/text.html"> How to pay for the NHS  </A>
+</h2> (The Economist 97)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/nhs/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/nhs/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/nhs/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/nhs/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 18: <A HREF="summary-test/min/text.html"> Wine  </A> </h2>
+(Wall Street Journal)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/min/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/min/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/min/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/min/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 19: <A HREF="summary-test/brain/text.html"> Breaking the brain
+ barrier </h2> </A>
+(The Economist 97)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/brain/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/brain/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/brain/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/brain/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 20: <A HREF="summary-test/quant/text.html"> Cue the qubits  </A>
+</h2> (The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/quant/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/quant/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/quant/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/quant/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 21: <A HREF="summary-test/drago1/text.html"> News  </A> </h2>
+(Reuter)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/drago1/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/drago1/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/drago1/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/drago1/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 22: <A HREF="summary-test/econom5/text.html"> The genetic illusion
+</A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/econom5/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/econom5/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/econom5/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/econom5/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 23: <A HREF="summary-test/abuse/text.html"> Courting abuse  </A> </h2>
+(The Economist 97)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/abuse/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/abuse/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/abuse/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/abuse/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+<h2>Text 24: <A HREF="summary-test/aids/text.html"> Hope  </A> </h2>
+(The Economist 96)
+<UL>
+<LI>Algorithm 1: <A HREF="summary-test/aids/Summary1.html">Summary</A>
+<LI>Algorithm 2: <A HREF="summary-test/aids/Summary2.html">Summary</A>
+<LI>Algorithm 3: <A HREF="summary-test/aids/Summary3.html">Summary</A>
+<LI><A HREF="summary-test/aids/Text_psegm.html">Chains/Segmentation</A>
+</UL>
+
+
+</BODY>
+</HTML>

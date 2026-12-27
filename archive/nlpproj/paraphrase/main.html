@@ -1,0 +1,223 @@
+<TITLE>Hebrew Paraphrase Identification</TITLE>
+
+</head>
+
+<HTML>
+
+<HEAD>
+
+<body>
+
+
+
+
+
+<pre>
+
+<H1><font color=#1F1209><font size=+3> Hebrew Paraphrase Identification</font></font></H1> 
+
+</pre>
+
+
+
+
+
+<hr>
+
+<h2><a name="Abstract"><font color=#003366>Abstract</font></font> </a></h2>
+
+
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+
+
+Paraphrase identification is defined as the ability to 
+recognize that two text fragments which differ in articulation,
+convey the same meaning to a human listener.
+The task of paraphrase identification has proven challenging
+both from the linguistic point of view, as well as the 
+computational point of view.
+The ability of a computational model to recognize paraphrases
+has implication in various fields of natural language processing,
+such as Automatic text generation, automatic summarization
+and automatic construction of thesaurus.
+
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+
+
+In recent years, vast research effort was given to 
+the task in the English domain
+(as well as a few other languages)
+This research introduced various different techniques to 
+model and identify paraphrases within a natural text.
+In the Hebrew domain, however, very little research was done.
+This work provides linguistic definition of Hebrew paraphrasing,
+in view of the language unique features, such as 
+word agglutination, high morphological ambiguity, 
+and free-word order syntax, and under various linguistic schools.
+
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+
+
+Following this definition, a system for identifying paraphrases
+is proposed. 
+The proposed system defines a new concept of <b>parse tree matching</b> (which was proven to be NP complete),
+and applies it for identifying Hebrew paraphrases.
+The system is a variation of an 
+English paraphrase detection algorithm 
+proposed by Socher et al (2011), which employs various learning 
+methods, among which are: neural networks, deep learning, 
+and auto-encoding.
+
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+
+Several resources were created in order to complete the system, 
+These include the creation of Hebrew word feature embedding,
+and the collection and manual tagging of a first Hebrew 
+Paraphrase corpus. These resources, along with the code, models and results,
+can be downloaded from this page.
+
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+
+
+This system was developed during M.Sc. research by <a href="mailto:gabriels@cs.bgu.ac.il">Gabriel Stanovsky</A> advised by 
+<a href="http://www.cs.bgu.ac.il/~elhadad">Prof. Michael Elhadad</a> at the 
+<a href="http://www.cs.bgu.ac.il">Department of Computer Science</a>, 
+<a href="http://www.bgu.ac.il">Ben-Gurion University</a>.
+
+
+<o:p></o:p></span></p>
+<br>
+<center>
+<a href="possibleMatch.png">
+<img src="possibleMatch.png" alt="Possible Match"  title="Possible Match" width=450 height=225></img>
+</a>
+</center>
+<hr>
+
+<h2><a name="Results"><font color=#003366>Results</font></font> </a></h2>
+
+<UL type=circle>
+
+<LI> Hebrew Word Embeddings 
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+As a part of the system, Hebrew dictionary mapping onto a real dimensional vector space was needed. This is a resource 
+<a href="http://metaoptimize.com/projects/wordreprs/"> available</a> for the English language (Turian,2010), and was generated 
+for the first time for Hebrew dictionary in the course of this work. As an experiment to validate the applicability of these embeddings,
+the embeddings were tested at POS CRF classification, and were proven to improve performance as a plugin in existing system.
+
+<LI> Tagged Hebrew Paraphrase Corpus
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+An Hebrew paraphrase corpus was collected from Hebrew news sites, and was hand tagged by human judges. This corpus can serve as an
+equivalent to the <a href="http://research.microsoft.com/en-us/downloads/607d14d9-20cd-47e3-85bc-a2f65cd28042/">MSRP corpus</a> 
+and can serve as a reference corpus to compare other algorithms for identifying paraphrases.
+
+<LI> Paraphrase Identification System
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+A first Hebrew paraphrase identification system was created as a part of this work. The model can be downloaded and used
+for other NLP application, and other algorithms can compare against the baseline results it has set.
+
+
+</UL>
+<br>
+
+<center>
+<a href="results.png">
+<img src="results.png" alt="Embedding's improvment" title="Embedding's improvment" width=350 height=90></img>
+</a>
+</center>
+
+
+<p class=MsoNormal style='margin-left:.5in;margin-right:1in;text-align:justify;line-height:150%'><span style='mso-fareast-language:EN-US'>
+
+
+
+
+<hr>
+
+<h2><a name="Download Thesis"><font color=#003366> Download Thesis </font></font> </a></h2>
+
+
+
+<UL type=circle>
+
+<LI> <a href="Thesis.pdf"> Msc Thesis </a>
+<LI> <a href="presentation.pdf"> Thesis Presentation Slides </a> 
+
+</UL>
+
+
+
+
+
+
+
+
+<hr>
+
+<h2><a name="Download Resources"><font color=#003366> Download Resources </font></font> </a></h2>
+
+
+
+<UL type=circle>
+
+<LI> <a href="./emb/hebEmb100Features.csv"> Hebrew word feature embeddings</a>
+  (Space separated, encoded in <a href="http://en.wikipedia.org/wiki/Windows-1255">CP1255</a>) 
+<LI>  Paraphrase Corpus </a>
+
+<UL type=circle>
+
+<LI> Corpus
+<UL type=circle>
+<LI>  README (no longer available)
+<LI>  Download (no longer available)
+</UL>
+<LI> Tagging 
+<UL type=circle>
+<LI> <a href="./BGUP/guidelines.pdf"> Tagging Guidelines </a>
+<LI>  User Manual (no longer available)
+<LI> <a href="./BGUP/headlineTagger.zip"> Tagging Utility </a>
+</UL>
+</UL>
+
+
+
+
+<LI> CRF embedding experiment for improvment of POS Tagging (ran using the <a href = "http://www.chokkan.org/software/crfsuite/">CRFSuite</a> Package)  
+<UL type=circle>
+<LI> <a href=CRF/README> README </a>
+
+
+
+<LI>  Download files (no longer available)
+	</UL> 
+
+</UL>
+
+
+
+
+
+
+
+<hr>
+
+<h2><a name="Download Code and Models"><font color=#003366> Download Code and Models </font></font> </a></h2>
+
+
+
+<UL type=circle>
+<LI>  README (no longer available)
+<LI>  Download (no longer available)
+</UL>
+
+
+<center>
+<a href="enc0.png">
+<img src="enc0.png" alt="Tree Autoencoding" title="Tree Autoencoding" width=350 height=225></img>
+</a>
+</center>
+
+
+<center>
+<!-- <img src = "heinous.png"-->
+</center> 

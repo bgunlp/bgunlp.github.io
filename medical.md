@@ -24,7 +24,7 @@ Hebrew medical text mixes Hebrew terms, English terms and many spellings of Engl
 * **Cross-lingual linking with UMLS dictionary fine-tuning** extends this approach with multilingual language models. It can be adapted to other languages, and improves on earlier results for both Hebrew and English.
   [Paper](https://aclanthology.org/2022.findings-acl.266/) (Findings of ACL 2022) · [Code](https://github.com/rinagalperin/biomedical_nel)
 * **Morphological analyzer for medical Hebrew** adds a medical lexicon to our [Hebrew morphological disambiguator]({{ "/hebrew/" | relative_url }}#morphology).
-  [Description](https://www.cs.bgu.ac.il/~elhadad/nlpproj/medmorph.html) (package available on request)
+  [Description]({{ "/archive/nlpproj/medmorph.html" | relative_url }}) (package available on request)
 
 ### Redundancy in patient records
 
@@ -42,12 +42,12 @@ Clinicians often copy text from earlier notes into new ones. We measured redunda
 * **Selecting patients for a study from Hebrew records.** This work measures how words missing from the lexicon affect the selection.
   [Paper](https://aclanthology.org/W13-1915/) (BioNLP 2013)
 * **Medical Hebrew Machine Learning Suite** extracts features from annotated Hebrew notes and trains classifiers. The online annotation service it used for the first step is no longer running.
-  [Description](https://www.cs.bgu.ac.il/~elhadad/nlpproj/medicalclassification.html) · [Package](https://www.cs.bgu.ac.il/~elhadad/nlpproj/fs/classifyMedical.zip) · [Example data](https://www.cs.bgu.ac.il/~elhadad/nlpproj/fs/classificationExample.zip)
+  [Description]({{ "/archive/nlpproj/medicalclassification.html" | relative_url }}) · [Package]({{ "/archive/nlpproj/fs/classifyMedical.zip" | relative_url }}) · [Example data]({{ "/archive/nlpproj/fs/classificationExample.zip" | relative_url }})
 
 ### Parsing biomedical text
 
 * **EasyFirst for the biomedical domain** is a fast dependency parser with a model trained on the Genia Treebank.
-  [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3540535/) (AMIA 2012) · [Description](https://www.cs.bgu.ac.il/~elhadad/nlpproj/easymed.html) · [Package](https://www.cs.bgu.ac.il/~elhadad/nlpproj/fs/sdparser_medical.zip) (169 MB)
+  [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3540535/) (AMIA 2012) · [Description]({{ "/archive/nlpproj/easymed.html" | relative_url }}) · [Package](https://github.com/bgunlp/bgunlp.github.io/releases/download/archive-packages/sdparser_medical.zip) (169 MB)
 * **Adapting a parser to a new domain** by learning which classes of words tend to go together. This paper received the Google Best Paper Award.
   [Paper](https://aclanthology.org/W12-3308/) (ACL 2012 Student Research Workshop)
 
@@ -58,7 +58,7 @@ Clinicians often copy text from earlier notes into new ones. We measured redunda
 * **CSI-OMIM** searches the clinical descriptions of genetic syndromes in the OMIM database, and finds similar syndromes.
   [Paper](https://doi.org/10.1186/1471-2105-12-65) (BMC Bioinformatics 2011)
 * **Query-chain focused summarization** answers a sequence of related health questions, such as those of a patient learning about asthma. The dataset includes summaries written by medical students.
-  [Paper](https://aclanthology.org/P14-1086/) (ACL 2014) · [Dataset](https://www.cs.bgu.ac.il/~elhadad/nlpproj/QCFS/dataset.html)
+  [Paper](https://aclanthology.org/P14-1086/) (ACL 2014) · [Dataset]({{ "/archive/nlpproj/QCFS/dataset.html" | relative_url }})
 
 ### People
 
@@ -83,5 +83,5 @@ Clinicians often copy text from earlier notes into new ones. We measured redunda
 
 ### Theses
 
-* Raphael Cohen. [Towards Understanding of Medical Hebrew](https://www.cs.bgu.ac.il/~elhadad/nlpproj/pub/RaphaelCohenThesis.pdf). PhD thesis, Ben-Gurion University, 2012.
-* Iddo Aviram. [Effective Topics Models for Query Retrieval Task and Redundant Corpora](https://www.cs.bgu.ac.il/~elhadad/nlpproj/pub/iddo.pdf). MSc thesis, Ben-Gurion University, 2012.
+* Raphael Cohen. [Towards Understanding of Medical Hebrew]({{ "/archive/nlpproj/pub/RaphaelCohenThesis.pdf" | relative_url }}). PhD thesis, Ben-Gurion University, 2012.
+* Iddo Aviram. [Effective Topics Models for Query Retrieval Task and Redundant Corpora]({{ "/archive/nlpproj/pub/iddo.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2012.

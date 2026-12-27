@@ -1,0 +1,65 @@
+span.indented { 	
+	padding-left:20px;	
+}
+
+h2 { 	
+	font-family:"Comic Sans MS", cursive, sans-serif;
+	color:purple; 	
+}
+
+h3 {	
+	font-family:"Comic Sans MS", cursive, sans-serif;
+	color:purple;	
+}
+
+p,li {	
+	font-family:"Comic Sans MS", cursive, sans-serif;	
+}
+
+div.left-div {	
+	float:left;
+	width:1100px;
+}
+
+div.right-div{
+	float:left;
+}
+
+div.demo-area{
+	margin-top:10px;
+}
+
+div.result-container{
+	background:lightgray;
+	width:644px;
+	height:276px;
+	overflow-y: scroll;
+}
+
+p.results-title{
+	float:left;
+	margin:0px 178px 0px 0px;
+}
+
+th.props{
+	border-left:solid 1px black;
+	background:white;
+	padding:2px 19px;
+}
+
+td.props{
+	text-align: center;
+}
+
+input.verb-input{
+	text-align: right;
+}
+
+div.seperator{
+	width: 98%;
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+	margin-left: 1%;
+	margin-right: 1%;
+	border-top: 1px inset black;
+}

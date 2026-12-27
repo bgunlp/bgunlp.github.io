@@ -1,0 +1,521 @@
+<html>
+<head>
+<link rel="stylesheet" href="nlp.css" type="text/css" media="all" /> 
+<title>Hebrew OCR with Nikud</title>
+</head>
+
+<body>
+<h1>Hebrew OCR with Nikud</h1>
+<h3>Adi Oz and Vered Shani</h3>
+<h4>Dec 2012</h4>
+
+<a href="OCRWithNikud.pptx">Presentation on the Project</a>
+
+<h2>Introduction</h2>
+
+<p>
+This site presents our BSc project.
+Our goal is to write a program that takes as input an Hebrew text file (without Nikud) and returns an Hebrew text file with the correct Nikud. 
+Our program uses Hidden Markov Model (HMM) for achieving this, where the model's states are Nikud characters (Shva, Patah, Kamatz,...) and the model's observations are Hebrew letters
+(Alef, Beit, Gimel, &hellip;).
+</p>
+
+<p>We used a scan of an old &ldquo;Britannica Lanoar&rdquo; given to us by &ldquo;Matah&rdquo; as training data for creating HMM, which raised the need 
+for an Hebrew OCR that also recognizes Nikud. We had trouble finding an Hebrew OCR with reasonable performance. 
+Therefore, we decided to train an Hebrew OCR for recognizing Nikud. We used a well known tool called Tesseract-OCR which is trainable for new fonts and new languages. 
+We used our scanned &ldquo;Britannica&rdquo; for the OCR training mission.
+</p>
+
+<p>After we've finished training an Hebrew OCR with Nikud, we've got a large data of Hebrew text with Nikud 
+which can be used for training HMM model for our goal program.
+</p>
+
+<h2>Installation &amp; running instructions</h2>
+
+<h3>1. MoshPyTT</h3>
+
+<p>MoshPyTT is a program to open and display <a href="http://code.google.com/p/tesseract-ocr/">Tesseract</a> training files (image and box file)
+side by side to allow the box files to be corrected. This is a vital step in training Tesseract to new text.
+</p>
+
+<p>It is written using <a href="http://python.org/">Python</a> and <a href="http://pygtk.org/">PyGTK</a> so it can be run on different platforms.</p>
+
+<p>Autotrain.py is a utility script to take box file/image pairs and distill down to a traineddata file, which is otherwise a long and tedious process.</p>
+
+<p>For using MoshPyTT, a 32 bit <a href="http://www.python.org/download/">Python interpreter</a> is required.</p>
+
+<p>Next, download PyGTK:</p>
+<ul>
+<li>For Windows use the <a href="http://ftp.gnome.org/pub/GNOME/binaries/win32/pygtk/2.24/">all-in-one installer</a>, 
+which handles all of the PyGTK dependencies, development tools (GUI designer and translation tools) and other additional modules for you.</li>
+
+<li>For Linux: PyGTK is included in most Linux distributions. 
+The <a href="http://ftp.gnome.org/pub/GNOME/sources/pygtk/2.24/">source code</a> can also be downloaded and compiled (for GTK+ 2.24)</li>
+
+<li>If you want to install without the all-in-one installer:
+  <ul>
+  <li>Install the <a href="http://www.gtk.org/download/win32.php">GTK+</a> runtime
+  <li>Install <a href="http://ftp.gnome.org/pub/GNOME/binaries/win32/pygtk/">PyGTK</a>
+  <li>Install <a href="http://ftp.gnome.org/pub/GNOME/binaries/win32/pycairo/">PyCairo</a>
+  <li>Install <a href="http://ftp.gnome.org/pub/GNOME/binaries/win32/pygobject/">PyGObject</a>
+  </ul>
+  When downloading these modules, you must make sure that the PyCairo, PyGObject and PyGTK versions fit the corresponding Python interpreter version 
+  and you have a relatively recent GTK+ runtime.
+  For more information on PyGTK see: <a href="http://www.pygtk.org/downloads.html">http://www.pygtk.org/downloads.html</a>
+ </li>
+</ul>
+
+
+<p>Finally, download the latest <a href="http://code.google.com/p/moshpytt/downloads/list">moshpytt-x.x.tar.gz</a> file and decompress it 
+(for using Autotrain.py see Tesseract download instructions).
+</p>
+Command Line:
+<pre>
+MoshPyTT:        python moshpytt.py [-i optional image name]
+
+autotrain.py: From the directory containing the boxfile/image pairs, run: 
+				&quot;...../moshpytt/autotrain.py&quot;
+</pre>
+
+This is because the Tesseract tools only produce the files in the current working directory.
+You may need to run with elevated privileges in order for the script to move the generated files to 
+the &quot;tessdata&quot; directory if that directory is in a protected area (eg /usr/).
+
+
+<h3>2. Tesseract: The OCR Engine </h3>
+
+Download: <a href="http://code.google.com/p/tesseract-ocr/downloads/list">tesseract</a>
+<ul>
+<li>tesseract-x.xx.tar.gz contains all the source code.</li>
+<li>tesseract-x.xx.&lt;lang&gt;.tar.gz contains the language data files for &lt;lang&gt;.</li>
+</ul>
+
+<p>
+You need at least one of these or Tesseract will not work.
+Note that tesseract-x.xx.tar.gz unpacks to the tesseract-ocr directory.  
+tesseract-x.xx.&lt;lang&gt;.tar.gz unpacks to the tessdata directory which belongs inside your tesseract-ocr directory. 
+It is therefore best to download them into your tesseract-x.xx directory, so you can use unpack here or equivalent. 
+You can unpack as many of the language packs as you care.
+</p>
+
+For Windows use installer (for 3.00 and above). Tesseract is library with a command line interface. 
+For GUI, check the <a href="http://code.google.com/p/tesseract-ocr/wiki/AddOns">AddOns</a> wiki page.
+<p/>
+For Unix: You have to tell Tesseract through a standard unix mechanism where to
+find its data directory. You must either run:
+<pre>
+$ ./autogen.sh
+$ ./configure
+$ make
+$ make install
+$ sudo ldconfig
+</pre>
+
+to move the data files to the standard place, or: 
+<pre>
+$ export TESSDATA_PREFIX=&quot;directory in which your tessdata resides/&quot; 
+</pre>
+
+<p>
+More information on tesseract download: <a href="http://code.google.com/p/tesseract-ocr/wiki/ReadMe">README</a> 
+</p>
+
+Command-Line: 
+<pre>
+tesseract imagename outputbase [-l lang] [-psm pagesegmode] [configfiles...]
+</pre>
+ 
+<p>
+Note: After Training and creating &ldquo;lang.traineddata&rdquo; file 
+(lang is the language abbreviation for the trained language), 
+the &ldquo;lang.traineddata&ldquo; file should be copied to 
+the &ldquo; tessdata&rdquo; directory inside &ldquo;tesseract-octx.xx &ldquo; directory 
+created when tesseract was installed. 
+You may need to run with elevated privileges in order for the script to move the generated 
+files to the &quot;tessdata&quot; directory if that directory is in a protected area (eg /usr/).
+</p>
+
+Running Example: 
+Picture: 
+<p/>
+<p/>
+<img height="243" src="images/image00.png" width="564"></p>
+<p/>
+Output: 
+<p dir="rtl" style="text-align: right;">
+&#1500;&#1464;&#1508;&#1493;&#1468;&#1502;&#1456;&#1489;&#1456;&#1468;&#1491;&#1460;&#1497;&#1514;&#1464;&#1488;, &#1513;&#1473;&#1462;&#1492;&#1464;&#1497;&#1456;&#1514;&#1464;&#1492; 
+&#1502;&#1462;&#1512;&#1456;&#1499;&#1468;&#1464;&#1494; &#1497;&#1456;&#1492;&#1493;&#1468;&#1491;&#1460;&#1497; &#1495;&#1464;&#1513;&#1473;&#1493;&#1468;&#1489; 
+&#1502;&#1460;&#1497;&#1464;&#1502;&#1464;&#1497;&#1493; &#1513;&#1473;&#1462;&#1500; &#1492;&#1463;&#1514;&#1463;&#1504;&#1464;&#1488; &#1502;&#1463;&#1512; 
+<br/>
+&#1513;&#1473;&#1456;&#1502;&#1493;&#1468;&#1488;&#1461;&#1500;, &#1489;&#1463;&#1468;&#1512;-&#1492;&#1463;&#1508;&#1468;&#1456; 
+&#1500;&#1462; &#1490;&#1456;&#1514;&#1464;&#1488;  &#1513;&#1473;&#1467; &#1500; &#1512;&#1463;&#1489;&#1468;&#1460;&#1497; &#1497;&#1456;&#1492;&#1493;&#1468;&#1491;&#1464;&#1492; 
+&#1492;&#1463;&#1504;&#1464;&#1513;&#1474;&#1460;&#1497;&#1488; &#1506;&#1493;&#1465;&#1512;&#1461;&#1498;&#1456; &#1492;&#1463;&#1502;&#1460;&#1513;&#1473;&#1456;&#1504;&#1464;&#1492;.
+<br/> 
+&#1502;&#1463;&#1512; &#1513;&#1473;&#1456;&#1502;&#1493;&#1468;&#1488;&#1461;&#1500; &#1492;&#1464;&#1497;&#1464;&#1492; &#1504;&#1462;&#1488;&#1457;&#1502;&#1464;&#1503; 
+&#1500;&#1463;&#1508;&#1468;&#1463;&#1512;&#1456;&#1505;&#1460;&#1497;&#1501; &#1493;&#1468;&#1508;&#1464;&#1505;&#1463;&#1511; 
+&#1499;&#1468;&#1460;&#1497; &#1489;&#1456;&#1468;&#1506;&#1460;&#1504;&#1456;&#1497;&#1464;&#1504;&#1460;&#1497;&#1501;
+&#1488;&#1462;&#1494;&#1456;&#1512;&#1464;&#1495;&#1460;&#1497;&#1460;&#1497;&#1501;
+<br/>
+&#1502;&#1456;&#1495;&#1463;&#1497;&#1456;&#1489;&#1460;&#1497;&#1501; 
+&#1495;&#1467;&#1511;&#1461;&#1497; &#1492;&#1463;&#1502;&#1456;&#1491;&#1460;&#1497;&#1504;&#1464;&#1492; &#1513;&#1473;&#1462;&#1489;&#1468;&#1464;&#1492;&#1468; 
+&#1497;&#1493;&#1465;&#1513;&#1473;&#1456;&#1489;&#1460;&#1497;&#1501; &#1492;&#1463;&#1497;&#1456;&#1492;&#1493;&#1468;&#1491;&#1460;&#1497;&#1501; 
+&#1502;&#1461; &#1502;&#1464;&#1513;&#1473; &#1499;&#1468;&#1456;&#1488;&#1460;&#1500;&#1493;&#1468; &#1492;&#1464;&#1497;&#1493;&#1468;
+<br/>
+&#1495;&#1467;&#1511;&#1461;&#1497; 
+&#1492;&#1463;&#1514;&#1493;&#1465;&#1512;&#1464;&#1492;. &#1492;&#1493;&#1468;&#1488; &#1511;&#1464;&#1489;&#1463;&#1506; &#1488;&#1462;&#1514; 
+&#1492;&#1463;&#1499;&#1468;&#1456;&#1500;&#1464;&#1500;: &quot;&#1491;&#1460;&#1497;&#1504;&#1464;&#1488; &#1491;&#1456;&#1502;&#1463;&#1500;&#1456;&#1499;&#1493;&#1468;&#1514;&#1464;&#1488; - 
+&#1491;&#1460;&#1497;&#1504;&#1464;&#1488;&quot;. 
+<br/>
+&#1489;&#1468;&#1460;&#1514;&#1456;&#1511;&#1493;&#1468;&#1508;&#1464;&#1492; &#1494;&#1493;&#1465;, 
+&#1500;&#1456;&#1488;&#1463;&#1495;&#1463;&#1512; &#1495;&#1458;&#1514;&#1460;&#1497;&#1502;&#1463;&#1514; &#1492;&#1463;&#1502;&#1460;&#1513;&#1473;&#1456;&#1504;&#1464;&#1492; 
+&#1506;&#1463;&#1500; &#1497;&#1491;&#1461;&#1497; &#1497;&#1456;&#1492;&#1493;&#1468;&#1491;&#1464;&#1492; &#1492;&#1463;&#1504;&#1464;&#1513;&#1474;&#1456;&#1497;&#1488;,
+<br/> 
+&#1508;&#1468;&#1464;&#1506;&#1458;&#1500;&#1493;&#1468; &#1489;&#1468;&#1460;&#1497;&#1513;&#1473;&#1460;&#1497;&#1489;&#1493;&#1465;&#1514; &#1489;&#1468;&#1464;&#1489;&#1462;&#1500; 
+&#1492;&#1464;&#1488;&#1464;&#1502;&#1493;&#1465;&#1512;&#1464;&#1488;&#1460;&#1497;&#1501; &#1495;&#1463;&#1499;&#1456;&#1502;&#1461;&#1497; 
+&#1492;&#1463;&#1514;&#1463;&#1500;&#1456;&#1502;&#1493;&#1468;&#1491;&#1460;.
+<p/>
+
+
+<h2>3. Creating 'box' files</h2>
+
+Tesseract needs a 'box' file to go with each training image. 
+The box file is a text file that lists the characters in the training image, in order, one per line, 
+with the coordinates of the bounding box around the image.
+<p/>
+
+Run Tesseract on each of your training images using this command line:
+<pre>
+$ tesseract [lang].[fontname].exp[num].tif [lang].[fontname].exp[num] batch.nochop makebox
+  e.g.:
+$ tesseract eng.timesitalic.exp0.tif eng.timesitalic.exp0 batch.nochop makebox
+</pre>
+
+Now the hard part: You have to edit the file [lang].[fontname].exp[num].box and put the UTF-8 codes for 
+each character in the file at the start of each line, in place of an incorrect character put there by Tesseract.
+<p/>
+
+In order to make this process easier we can use <a href="http://code.google.com/p/moshpytt/wiki/MoshPyTTManual">MoshPyTT</a>.
+You simply run it using the following:
+<pre>
+$ ./moshpytt.py -i &lt;image-name&gt;
+  e.g.
+$ ./moshpytt.py -i eng.example.001.tif
+</pre>
+
+If you place your cursor into the text pane, the box described by that line will be drawn on 
+top of the image in the image pane. If you select a range of boxes with your mouse, 
+all the selected boxes will be shown. 
+<p/>
+
+You can edit boxes in several ways:
+<ol>
+<li>Direct editing: You can directly edit the boxfile's text in the text pane. 
+The new box will be shown immediately in the image pane. 
+This is the only way to edit the text in the box, but you can also edit the dimensions of the box in this way. 
+</li>
+<li>Keyboard shortcuts for editing the dimensions of boxes. You can stretch, shrink, move, merge, split 
+and delete boxes using shortcut keys. The shortcut keys are arranged to use the number-pad for 
+ease of remembering, but the &quot;normal&quot; number keys are also usable if you don't have a numpad.
+	<ol>
+	<li>Directions: 8 - Up, 4 - Left, 6 - Right, 2 - Down, 5 - All</li>
+	<li>Ctrl-direction: Stretch box in direction</li>
+	<li>Ctrl-shift-direction: Shrink box in direction</li>
+	<li>Alt-direction: Move box in direction</li>
+	<li>Ctrl-0: Delete selected boxes</li>
+	<li>Ctrl-1: Merge selected boxes</li>
+	<li>Ctrl-3: Split selected boxes</li>
+	<li>Ctrl-Z: Undo change</li>
+	<li>Ctrl-Y: Redo change</li>
+	</ol>
+	The merge, split and delete options are also accessible by the &quot;Edit&quot; menu.
+</li>
+<li>Text attributes: You can add text attributes (bold, italic and underline) by clicking the 
+checkboxes in the bottom left corner. 
+</li>
+<li>Finding text: You can use the text box in the bottom right corner to find a given string in the boxfile, 
+which can be very useful when looking for a box with an incorrect string which is upsetting the training process.
+</li>
+<li>Saving boxfiles: You can save boxfiles by pressing Ctrl-S or choosing &quot;File&gt;Save&quot;. 
+If you save the boxfile as, the boxfile will be saved with a new name, and the image file 
+will be copied to match it.   If you make changes and close the program, you will be prompted to save your changes. 
+moshPyTT autosaves your work regularly. If the program exits improperly, the autosave file will remain, 
+and you can continue near where you left off. If moshPyTT exits properly, whether or not you choose to save your 
+changes, the autosave file will be removed.
+</li>
+</ol>
+
+
+<h2>4. Example Box File</h2>
+
+<img height="441" src="images/image01.png" width="613">
+
+
+<h2>5. Training Tesseract</h2>
+
+After creating boxfiles as instructed above and received boxfile-image pairs we have two options:
+<ol>
+<li>Use autotrain.py downloaded with MoshPyTT (see Installation &amp; running instructions).</li>
+<li>Do the process that autotrain.py does. The advantage of this option is that in the beginning of the 
+training tesseract makes many mistakes when trying to identify the characters in the boxing stage 
+(using 'makebox' command, see Creating 'box' files). Therefore, when creating all boxfiles at once, 
+we will have many mistakes to repair manually, before the training process. In contrast, when making boxfile 
+and training tesseract for each image separatly, tesseract will &ldquo;learn&rdquo; from mistakes and every 
+box file will be more accurate than its predecessors.
+</li>
+</ol>
+
+The stages are:
+	<ol>
+	<li>Generate Training Images: The first step is to determine the full character set to be used, 
+	and prepare a text or word processor file containing a set of examples. The most important points to bear 
+	in mind when creating a training file are: 
+		<ol>
+		<li>Make sure there are a minimum number of samples of each character. 
+		10 is good, but 5 is OK for rare characters.</li>
+		<li>There should be more samples of the more frequent characters - at least 20.</li>
+		<li>Don't make the mistake of grouping all the non-letters together. 
+		Make the text more realistic. For example, 
+		<pre>
+The quick brown fox jumps over the lazy dog. 0123456789 !@#$%^&amp;(),.{}&lt;&gt;/?   
+		</pre>
+		is terrible. Much better is:
+		<pre>
+The (quick) brown {fox} jumps! over the $3,456.78 &lt;lazy&gt; #90 dog &amp; duck/goose, as 12.5% of E-mail 
+from spammer@website.com is spam?
+		</pre>
+		This gives the textline finding code a much better chance of getting sensible baseline metrics for the special 
+		characters.</li>
+		<li>It is  ABSOLUTELY VITAL to space out the text a bit when printing, so up the inter-character 
+		and inter-line spacing in your word processor.</li>
+		<li>The training data should be grouped by font. Ideally, all samples of a single font should 
+		go in a single tiff file, so the total training data in a single font may be many pages 
+		and many 10s of thousands of characters, allowing training for large-character-set languages.</li>
+		<li>There is no need to train with multiple sizes. 10 point will do.</li>
+		<li>DO NOT MIX FONTS IN AN IMAGE FILE.</li>
+		<li>It is best to create a mix of fonts and styles (but in separate files), including italic and bold.</li>
+		<li>Clarification for large amounts of training data: The 32 images limit is for the number of FONTS.</li>
+		<li>Training images names' must be of the form:  [lang].font-name.exp[i].tif, with lang being 
+		an <a href="http://www.sil.org/iso639-3/iso-639-3_Name_Index_20120203.tab">ISO-639 three letter abbreviation</a>
+		for your language, and i is a natural number (0,1,2, &hellip;).</li>
+		</ol>
+	</li>
+	<li>Create 'box' files (see  Creating 'box' files above).
+	You'll now have a file called font-name.exp0.box, and you'll need to open it in a box-file editor (MoshPyTT). 
+	Once you've opened it, go through every letter, and make sure it was detected correctly. 
+	If a letter was skipped, add it as a row to the box file. Similarly, if two letters were detected as one, 
+	break them up into two lines.
+	</li>
+	<li>Feed the box file back into tesseract. Run the command:
+	<pre>
+	$ tesseract [lang].font-name.exp[i].tif [lang].font-name.exp[i].box nobatch box.train.stderr
+	</pre>
+	This will generate the [lang].font-name.exp[i].tr file which contains the features of each character 
+	of the training page. [lang].[fontname].exp[num].txt will also be written with a single newline and no text. 
+	There is no need to edit the content of the [lang].[fontname].exp[num].tr file.
+	</li>
+</ol>
+
+<h3>NOTES</h3>
+<ul>
+<li>Although tesseract requires language data to be present for this step, the language data is not used, 
+so English will do, whatever language you are training. 
+(This information is needed when we execute this command for the first time, 
+when we still don't have [lang].traineddata for our language.)
+</li>
+
+<li>With box.train.stderr, all errors are sent to stderr, on all platforms.</li>
+
+<li>Box filename must match the tif filename, including the path, or Tesseract won't find it.</li>
+</ul>
+
+
+<h2>6. Compute the Character Set</h2>
+
+Tesseract needs to know the set of possible characters it can output. 
+To generate the unicharset data file, use the unicharset_extractor program on the box files generated so far: 
+<pre>
+$ unicharset_extractor [lang].font-name.exp0.box [lang].font-name.exp1.box ...
+</pre>
+
+<h3>NOTES</h3>
+<ul>
+<li>You can concatenate all .tr and .box files for each font into single files 
+(autotrain.py does that by concatinating the files' string content).
+</li>
+
+<li>The unicharset file must be regenerated whenever inttemp, normproto and pffmtable are generated 
+(i.e. they must all be recreated when the box file is changed) as they have to be in sync.
+</li>
+</ul>
+
+<h2>7. The font_properties File</h2>  
+
+The purpose of this text file is to provide font style information that will appear in the output when 
+the font is recognized.
+
+Please make sure that the file does not have <a href="http://en.wikipedia.org/wiki/Byte_order_mark/">BOM</a> markers.
+
+Each line of the font_properties file is formatted as follows:
+<pre>
+  &lt;fontname&gt; &lt;italic&gt; &lt;bold&gt; &lt;fixed&gt; &lt;serif&gt; &lt;fraktur&gt; </p>
+</pre>
+where &lt;fontname&gt; is a string naming the font (no spaces allowed!), and &lt;italic&gt;, &lt;bold&gt;, 
+&lt;fixed&gt;, &lt;serif&gt; and &lt;fraktur&gt; are all simple 0 or 1 flags indicating whether the font has 
+the named property.
+
+When running mftraining, each .tr filename must match an entry in the font_properties file, 
+or mftraining will abort.
+
+The name of the .tr file may be either fontname.tr or [lang].[fontname].exp[num].tr.
+
+<pre>
+Example:
+  font_properties file:
+  timesitalic 1 0 0 1 0
+</pre>
+  
+<h1>Putting it all Together</h1>
+
+That is all there is to it! All you need to do now is collect 
+together all (shapetable, normproto, inttemp, pffmtable) the files and rename them 
+with a lang. prefix, where lang is the 3-letter code for your language taken from  
+<a href="http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes">http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes</a>
+and then run combine_tessdata on them as follows:
+<pre>
+combine_tessdata lang. 
+</pre>
+NOTE: Don't forget dot at the end!
+
+The resulting lang.traineddata goes in your tessdata directory. 
+Tesseract can then recognize text in your language (in theory) with the following command: 
+<pre>
+tesseract image.tif output -l lang 
+</pre>
+Actually, you can use any string you like for the language code, but if you want anybody else 
+to be able to use it easily, ISO 639 is the way to go.
+
+Additional material on training Tesseract:
+<ul>
+<li> <a href="http://code.google.com/p/tesseract-ocr/wiki/TrainingTesseract3">TrainingTesseract3</a>
+<li> <a href="http://code.google.com/p/tesseract-ocr/wiki/Documentation">Manual Pages</a>
+</ul>
+
+<h2>The Tesseract Model</h2>
+
+<h3>Static Character Classifier</h3>
+
+This is how Tesseract models character recognition:
+<ol>
+<li><b>Features</b>: 
+During training, segments of a polygonal approximation [2] are used for features, but in recognition, 
+features of a small, fixed length (in normalized units) are extracted from the outline and 
+matched many-to-one against the clustered prototype features of the training data. 
+The features extracted from the unknown are 3-dimensional, (x, y position, angle), 
+with typically 50-100 features in a character, and the prototype features are 4-dimensional 
+(x, y, position, angle, length), with typically 10-20 features in a prototype configuration.
+</li>
+
+<li><b>Classification</b>: Classification proceeds as a two-step process. In the first step, a class pruner 
+creates a shortlist of character classes that the unknown might match. Each feature fetches, 
+from a coarsely quantized 3-dimensional lookup table, a bit-vector of classes that it might match, 
+and the bit-vectors are summed over all the features. The classes with the highest counts 
+(after correcting for expected number of features) become the short-list for the next step. 
+Each feature of the unknown looks up a bit vector of prototypes of the given class that it might match, 
+and then the actual similarity between them is computed. Each prototype character class is represented by 
+a logical sum-of-product expression with each term called a configuration, so the distance calculation process 
+keeps a record of the total similarity evidence of each feature in each configuration, as well as of 
+each prototype. The best combined distance, which is calculated from the summed feature and prototype evidences, 
+is the best over all the stored configurations of the class.
+</li>
+
+<li><b>Training Data</b>: In fact, the classifier was trained on a mere 20 samples of 94 characters 
+from 8 fonts in a single size, but with 4 attributes (normal, bold, italic, bold italic), 
+making a total of 60160 training samples. Tesseract contains relatively little linguistic analysis. 
+Whenever the word recognition module is considering a new segmentation, the linguistic module 
+(mis-named the permuter) chooses the best available word string in each of 
+the following categories: <br/>
+Top frequent word, Top dictionary word, Top numeric word, Top UPPER case word, 
+Top lower case word (with optional initial upper), Top classifier choice word. 
+<br/>
+The final decision for a given segmentation is simply the word with the lowest total distance rating, 
+where each of the above categories is multiplied by a different constant.
+Words from different segmentations may have different numbers of characters in them. 
+It is hard to compare these words directly, even where a classifier claims to be producing probabilities, 
+which Tesseract does not. This problem is solved in Tesseract by generating two numbers for each character 
+classification. The first, called the confidence, is minus the normalized distance from the prototype. 
+This enables it to be a &ldquo;confidence&rdquo; in the sense that greater numbers are better, 
+but still a distance, as, the farther from zero, the greater the distance. 
+<p/>
+The second output, called the rating, multiplies the normalized distance from the prototype by the total outline length in the unknown character. 
+Ratings for characters within a word can be summed meaningfully, since the total outline length for all characters 
+within a word is always the same. 
+<p/>
+Tesseract also uses a font-sensitive adaptive classifier that is trained by the output of the static classifier 
+is therefore commonly used to obtain greater discrimination within each document, where the number 
+of fonts is limited.
+<p/>
+Tesseract does not employ a template classifier, but uses the same features and classifier as the static 
+classifier. The only significant difference between the static classifier and the adaptive classifier, 
+apart from the training data, is that the adaptive classifier uses isotropic baseline/x-height normalization, 
+whereas the static classifier normalizes characters by the centroid (first moments) for position and 
+second moments for anisotropic size normalization. The baseline/x-height normalization makes it easier to 
+distinguish upper and lower case characters as well as improving immunity to noise specks. 
+The main benefit of character moment normalization is removal of font aspect ratio and some degree of font 
+stroke width. It also makes recognition of sub and superscripts simpler, but requires an additional classifier 
+feature to distinguish some upper and lower case characters.
+</li>
+</ol>
+
+The Tesseract <a href="http://code.google.com/p/tesseract-ocr/wiki/Documentation">Documentation</a> provides
+more information on how Tesseract processes images.
+
+<h3>Code Exploration</h3>
+
+The following sequence of functions is particularly significant in Tesseract's execution:
+<table>
+<tr><td><b>File path</b></td> <td><b>Function name</b></td></tr>
+<tr><td>Tesseract-ocr\api\baseapi.cpp</td> <td>TessBaseAPI::TesseractRectUNLV</td></tr>
+<tr><td>Tesseract-ocr\api\baseapi.cpp</td> <td>TessBaseAPI::Recognize</td></tr>
+<tr><td>Tesseract-ocr\ccmain\control.cpp</td> <td>Tesseract::recog_all_words</td></tr>
+<tr><td>Tesseract-ocr\ccmain\control.cpp</td> <td>Tesseract::classify_word_pass1</td></tr>
+<tr><td>Tesseract-ocr\ccmain\tessbox.cpp</td> <td>Tesseract::tess_segment_pass1</td></tr>
+<tr><td>Tesseract-ocr\ccmain\tfacepp.cpp</td> <td>Tesseract::recog_word</td></tr>
+<tr><td>Tesseract-ocr\ccmain\tfacepp.cpp</td> <td>Tesseract::recog_word_recursive</td></tr>
+<tr><td>Tesseract-ocr\ccmain\tface.cpp</td> <td>Wordrec::cc_recog</td></tr>
+<tr><td>Tesseract-ocr\wordrec\chopper.cpp</td> <td>Wordrec::chop_word_main</td></tr>
+<tr><td>Tesseract-ocr\wordrec\wordclass.cpp</td> <td>Wordrec::classify_blob:<br/>
+Attempt to recognize a blob as a character. The recognition rating will be returned (statistics).
+</td></tr>
+<tr><td>Tesseract-ocr\classify\adaptmatch.cpp</td> <td>Classify::AdaptiveClassifier:<br/>
+This routine calls the adaptive matcher which returns (in an array) the class id of each class matched.
+
+It also returns the number of classes matched. For each class matched it places the best rating found for 
+that class into the Ratings array. Bad matches are then removed so that they don't need to be sorted.
+The remaining good matches are then sorted and converted to choices.
+</td></tr>
+<tr><td>Tesseract-ocr\classify\adaptmatch.cpp</td> <td>Classify::DoAdaptiveMatch:
+This routine performs an adaptive classification. If we have not yet adapted to enough classes, 
+a simple classification to the pre-trained templates is performed. Otherwise, we match the blob 
+against the adapted templates. If the adapted templates do not match well, we try a match against 
+the pre-trained templates.  If an adapted template match is found, we do a match to any pre-trained 
+templates which could be ambiguous.  The results from all of these classifications are merged together.
+</td></tr>
+</table>
+
+More information: <a href="http://tesseract-ocr.repairfaq.org/">http://tesseract-ocr.repairfaq.org/</a>.
+
+<h3>Tesseract and Bidi</h3>
+
+Tesseract - Bidi - set RTL as  default: Tesseract 3.02 can output results based on language. 
+But we make the new training file without a dictionary. If you don't use the script for reversing the 
+output, it  will be displayed LTR.
+
+We found more data about Tesseract &amp; Bidi online:
+<ul>
+<li><a href="https://groups.google.com/forum/?fromgroups=#!topic/tesseract-ocr/T035ZyQVlMU">https://groups.google.com/forum/?fromgroups=#!topic/tesseract-ocr/T035ZyQVlMU</a> 
+<li><a href="http://tesseract-ocr.googlecode.com/svn-history/trunk/doc/wordlist2dawg.1.html">http://tesseract-ocr.googlecode.com/svn-history/trunk/doc/wordlist2dawg.1.html</a>
+<li><a href="http://code.google.com/p/tesseract-ocr/wiki/TrainingTesseract3">http://code.google.com/p/tesseract-ocr/wiki/TrainingTesseract3</a>
+</ul>
+
+</body>
+</html>

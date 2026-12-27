@@ -1,0 +1,184 @@
+<HTML>
+<meta content="text/html; charset=cp1255" http-equiv="Content-Type">
+<link rel="stylesheet" href="/archive/nlp11/nlp.css" type="text/css" media="all"> 
+<title>BGU NLP - Medical Hebrew Machine Learning Suite</title> 
+</head>
+
+<BODY><p>
+<h1>BGU NLP - Medical Hebrew Machine Learning Suite</h1>
+<h2>Raphael Cohen and Michael Elhadad</h2>
+<h3>January 2013</h3>
+
+<p>This is a package for applying machine learning to medical notes in Hebrew.<BR>
+
+
+<hr>
+<ol>
+<li><a href="#license">License</a>
+<li><a href="#download">Download</a>
+<li><a href="#usage">Usage</a>
+</ol>
+<hr>
+
+
+<p>
+This package extends the <a href="/medical/">Hebrew Medical Entity Linking / Language Processing tool</a>.
+
+<p>
+To use this package you will need to first use the aforementioned Entity Linking tool to annotate all of the notes.
+The default setting creates decision trees based on labeling of the medical notes (for example "Epilepsy" vs. "Not Epilepsy").
+</p>
+
+
+<a name="license"></a>
+<h3>License</h3>
+
+BGU NLP - Medical Hebrew Machine Learning Suite is distributed under a GPL license.</p>
+
+<pre>
+    BGU NLP - Medical Hebrew Machine Learning Suite is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    See the <a href="http://www.gnu.org/licenses/">GNU General Public License</a>.
+</pre>
+
+<a name="download"></a>
+<h3>Download</h3>
+<p>
+<a href ="fs/classifyMedical.zip">BGU NLP - Medical Hebrew Machine Learning Suite</a>.<BR>
+
+The prerequisites are java 1.6 and python (it has been tested with Python 2.7) including <a href = "http://scikit-learn.org/0.12/install.html">scikit-learn</a>.</p>
+
+
+
+<a name="usage"><h3>Use</h3></a>
+<BR>
+The classification suite requires 4 easy steps:
+<li>1. Annotate the notes with our annotation service 
+<ul><li>input: notes-directory
+<li>output: notes-directory-annotated (directory with notes annotated with: morphology, chunking and medical entities)</ul>
+<li>2. Extract Features - Part One. Produce features and do feature selection. 
+<ul><li>input: notes-directory-annotated
+<li>output: notes-directory-annotated-possibleFeatures (can be edited for selection)</ul>
+<li>3. Extract Features - Part Two (produce feature matrix from features list)
+<ul><li>input: notes-directory-annotated + notes-directory-annotated-possibleFeatures
+<li>output: notes-directory-annotated-featuresData (a Sci-kit learn style feature matrix) + notes-directory-annotated-featuresData-labels (feature labels list)</ul>
+<li>4. Classify
+<ul><li>input: notes-directory-annotated-featuresData + notes-directory-annotated-featuresData-labels 
+<li>output: Decision Tree Classifier + Drawing of the tree / SVM classifier </ul>
+<BR>
+We provide a toy example for classifying "lung cancer" vs. "leukemia" physician answers from an online forum. Download <a href="fs/classificationExample.zip">here</a>.<p>
+<li><b>Generate the Entity, POS and Chunking input.</b><BR>
+This can be done in 3 ways:<BR>
+
+<pre>
+1. Use the  <a href="/medical/">Entity Linking tool</a> to annotate each note using the plain-text output
+2. Use it as a web service (we do not keep any logs) with the annotateMedicalWithWebService.py script.
+3. If you cannot use the service, contact us for a local installation / secure service password.
+</pre>
+The output of a file looks like this:<BR>
+<pre>
+אני	:PRONOUN-MF,S,1:	הוא	B-NP	O
+סובל	:VERB-M,S,A,BEINONI:	סבל	O	suffering-C0683278
+מכאב	PREPOSITION:NOUN-M,S,CONST:	כאב	B-NP	pain-C0030193
+ראש	:NOUN-M,S,ABS:	ראש	I-NP	head-C0018670
+,	:PUNCUATION:	,	O	O
+קוצר נשימה	:TERM:	קוצר נשימה	O	shortness of breath-C0013404
+ומטופל	CONJ:NOUN-M,S,ABS:	מטופל	I-NP	patient-C0030705
+באקמול	PREPOSITION:NOUN-M,S,ABS:	אקמול	B-NP	O
+,	:PUNCUATION:	,	O	O
+ונטולין	:PROPERNAME:	ונטולין	B-NP	salbutamol-C0001927
+וtylenol	CONJ:PROPERNAME:	tylenol	B-NP	rxconso-202433-tylenol
+.	:PUNCUATION:	.	O	O
+</pre>
+For our classification example:
+<pre>
+% python annotateMedicalWithWebService.py mlSample mlSampleAnnotated
+</li>
+
+<BR>
+<li><b>Extract Features - Part One</b><BR>
+
+This script extracts the top 300 common noun phrases and terms from a directory of annotated notes (constructed above).
+<pre>
+% python phenotypeExtractorStep1.py [directory-name]
+</pre>
+The result is a file with possibe features named: [directory-name]-possibleFeatures<BR>
+For our classification example:
+<pre>
+% python phenotypeExtractorStep1.py mlSampleAnnotated
+</pre>
+Will create a feature file names mlSampleAnnotated-possibleFeatures<BR>
+The feature file can be manually edited to remove noisy or meaningless features.<BR>
+In our example we removed 28 noisy features such as physician name (you can return to this stage later once you have reviewed the result).<BR>
+
+*To change the number of extracted features edit the configuration file "phenotypeExtractor.cfg".<BR>
+<BR>
+<li><b>Extract Features - Part Two</b><BR>
+After editing the features file, we create a feature matrix:<BR>
+<pre>
+% python phenotypeExtractorStep2.py [directory-name]
+</pre>
+This creates 2 files: [directory-name]-featuresData and [directory-name]-featuresData-labels<BR>
+*This script assumes that class labels are contained in the file name, change "classLabel" in the configuration file (phenotypeExtractor.cfg).<BR>
+For our classification example:
+<pre>
+% python phenotypeExtractorStep2.py mlSampleAnnotated
+</pre>
+This creates: mlSampleAnnotated-featuresData and mlSampleAnnotated-featuresData-labels .<BR>
+Note that the word ריאה is used in phenotypeExtractor.cfg, this marks the lung cancer patients as the negative examples for the classification output.<BR>
+<BR>
+<li><b>Classify</b><BR>
+This script used Sci-Kit learn to classify your data.<BR>
+The default setting is decision tree.<BR>
+<pre>
+% python classifyWithSK.py [directory-name]-featuresData
+</pre>
+To see the resulting decision trees you can use "dot"<BR>
+<pre>
+%dot graph0 -Tpng -o graph0.png
+</pre>
+
+For our classification example:
+<pre>
+% python classifyWithSK.py mlSampleAnnotated-featuresData
+             precision    recall  f1-score   support
+
+         -1       0.93      0.60      0.73        72
+          1       0.75      0.97      0.85        92
+
+avg / total       0.83      0.80      0.80       164
+
+   ... (the default is running the classifier on 10 different data splits) 
+   
+			 precision    recall  f1-score   support
+
+         -1       0.97      0.66      0.78        87
+          1       0.71      0.97      0.82        77
+
+avg / total       0.85      0.80      0.80       164
+
+0.831200365875
+
+% dot graph9 -Tpng -o graph9.png
+</pre>
+0.831200365875 is the average F-measure.<BR>
+See the resulting decision tree <a href="graph9.png">here</a><BR>
+<p>
+You can change the classifier to SVM in the configuration file (the "classifier" variable).<BR>
+Try doing this with our example - the F-measure should rise to 0.88 (note that no visualization is available for SVM).<BR>
+
+<hr> 
+<i>Last modified Jan 13, 2013</i> 
+
+<br>
+</HTML>
+</BODY>
+

@@ -1,0 +1,1229 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+				<title>Hebrew Dependency Parsing </title>
+				<script type="text/javascript" src="/archive/tree.js"></script>
+				<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script>
+				
+				
+				<xml:namespace ns="urn:schemas-microsoft-com:vml" prefix="v"/>
+				<style>v\:*{ behavior:url(#default#VML);}</style> 
+				<style>
+					.copy {
+					font-family : "Verdana";				
+					font-size : 14px;
+					color : #CCCCCC;
+				}
+				</style>
+				<script type="text/javascript">
+				function showStuff(id) {
+					document.getElementById(id).style.display = 'block';
+				}
+				
+				function showHide(shID) {
+				if (document.getElementById(shID)) {
+					if (document.getElementById(shID).style.display != 'block') {
+						document.getElementById(shID).style.display = 'block';
+						
+					}
+				else {
+					
+					document.getElementById(shID).style.display = 'none';
+				}
+			}
+		}
+				</script>
+				</head>
+
+<body > <a href="#myTreeContainer0" onclick="createTree0(); showHide('myTreeContainer0'); return false;">Example 0: עברה בירור עקב היקפי ראש קטנים ש כלל נוגדנים ל - STORCH ש היו שליליים . </a>
+
+<br><div id="myTreeContainer0" style="display: none;"></div>
+<table><tr><td>1</td><td>עברה</td><td>_</td><td>VB</td><td>VB</td><td>F|S|3|PAST|PAAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>בירור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>עקב</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>היקפי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ראש</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>קטנים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>4</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>4</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>כלל</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>נוגדנים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ל</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>STORCH</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>12</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>היו</td><td>_</td><td>COP</td><td>COP</td><td>M|P|2|IMPERATIVE|POSITIVE</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>שליליים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>14</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer1" onclick="createTree1(); showHide('myTreeContainer1'); return false;">Example 1: אין דיווח על פרכוסים . </a>
+
+<br><div id="myTreeContainer1" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>אין</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>2</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>דיווח</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PIEL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>2</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>פרכוסים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer2" onclick="createTree2(); showHide('myTreeContainer2'); return false;">Example 2: ב משפחה הורים בריאים ו עוד 2 ילדים בריאים . </a>
+
+<br><div id="myTreeContainer2" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>משפחה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>הורים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>בריאים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>3</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>עוד</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>8</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>2</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ילדים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>בריאים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>8</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer3" onclick="createTree3(); showHide('myTreeContainer3'); return false;">Example 3: ה ילד שוחרר עם טיפול סימפטומטי ב הורדת חום ו ל מעקב . </a>
+
+<br><div id="myTreeContainer3" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ילד</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>שוחרר</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PUAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>עם</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>3</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>סימפטומטי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>5</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>10</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>הורדת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>חום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>10</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>מעקב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer4" onclick="createTree4(); showHide('myTreeContainer4'); return false;">Example 4: ב גיל 7 חודשים נתקף לראשונה ב אירוע כיפיוני ה מתואר כ אירוע טוני כללי ב צורת אקסטנציה של ה גפיים ש נמשך ל מספר דקות . </a>
+
+<br><div id="myTreeContainer4" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>גיל</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>7</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>חודשים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>נתקף</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>לראשונה</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>5</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>אירוע</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>כיפיוני</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_MF|suf_S|suf_1</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>9</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>מתואר</td><td>_</td><td>BN</td><td>BN</td><td>M|S|A|PUAL</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>כ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>11</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>אירוע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>טוני</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>13</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>כללי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>13</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>צורת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>אקסטנציה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>גפיים</td><td>_</td><td>NN</td><td>NN</td><td>P|M|F</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>21</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>נמשך</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>23</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>מספר</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>דקות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer5" onclick="createTree5(); showHide('myTreeContainer5'); return false;">Example 5: לאחרונה ב מסגרת מרפאה מקומית ביצעו שינוי תרופתי תוך הפסקת ה פינוברביטון ו התחלת טגרטול ו היום ה ילד פיתח אירוע פרכוסי ה מתואר כללי תוך תנועות קלוניות ו הטיות עיניים כלפי מעלה ל משך כ דקה עפ עייפות פוסטאיקטלית . </a>
+
+<br><div id="myTreeContainer5" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>לאחרונה</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>6</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>מסגרת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>מרפאה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>מקומית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>4</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ביצעו</td><td>_</td><td>VB</td><td>VB</td><td>P|3|PAST|PIEL|M|F</td><td>16</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>שינוי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>תרופתי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>7</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>תוך</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>הפסקת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>פינוברביטון</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>התחלת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>טגרטול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>היום</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>20</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ילד</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>20</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>פיתח</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PIEL</td><td>16</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>אירוע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>20</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>פרכוסי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>מתואר</td><td>_</td><td>BN</td><td>BN</td><td>M|S|A|PUAL</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>כללי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>24</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>תוך</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>תנועות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>26</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>קלוניות</td><td>_</td><td>JJT</td><td>JJT</td><td>F|P</td><td>27</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>20</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>הטיות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>29</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>עיניים</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>כלפי</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>33</td><td>מעלה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>32</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>34</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>33</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>35</td><td>משך</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>34</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>36</td><td>כ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>35</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>37</td><td>דקה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>36</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>38</td><td>עפ</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>33</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>39</td><td>עייפות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>38</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>40</td><td>פוסטאיקטלית</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>39</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>41</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer6" onclick="createTree6(); showHide('myTreeContainer6'); return false;">Example 6: החזרים הופקו ירודים ב רגליים ללא החזרים על שם בבינסקי . </a>
+
+<br><div id="myTreeContainer6" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>החזרים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>2</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>הופקו</td><td>_</td><td>VB</td><td>VB</td><td>P|3|PAST|HUFAL|M|F</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ירודים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>2</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>רגליים</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ללא</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>החזרים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>שם</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>בבינסקי</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer7" onclick="createTree7(); showHide('myTreeContainer7'); return false;">Example 7: בדיקת CT מוח מ ה אישפוז - תקינה . </a>
+
+<br><div id="myTreeContainer7" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>בדיקת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>CT</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>מוח</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>מ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>אישפוז</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>תקינה</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer8" onclick="createTree8(); showHide('myTreeContainer8'); return false;">Example 8: ה נער מטופל היום ב דפלפט כ רונו לפי 500 מג ו קר ו - 1000 מג ב ערב , טופמקס לפי 100 מג ב ערב ו - 50 מג ב בוקר ו טגרטול לפי 200 מג פעמיים ב יממה . </a>
+
+<br><div id="myTreeContainer8" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>נער</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>מטופל</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|PUAL</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>היום</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>3</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>דפלפט</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>כ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>רונו</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_M|suf_S|suf_3</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>לפי</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>500</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>מג</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>קר</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ו</td><td>_</td><td>CC</td><td>CC</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>1000</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>מג</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ערב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>טופמקס</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>לפי</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>100</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>מג</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>ערב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>ו</td><td>_</td><td>CC</td><td>CC</td><td>_</td><td>26</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>27</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>50</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>מג</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>בוקר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>33</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>33</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>31</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>34</td><td>טגרטול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>33</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>35</td><td>לפי</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>33</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>36</td><td>200</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>37</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>37</td><td>מג</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>35</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>38</td><td>פעמיים</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>37</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>39</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>37</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>40</td><td>יממה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>39</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>41</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer9" onclick="createTree9(); showHide('myTreeContainer9'); return false;">Example 9: לפני שבועיים נצפה אירוע מינורי מיתוך שינה ב שעות ה בוקר ו כמו כן ניצפו אירועים של רעד כללי רגעי . </a>
+
+<br><div id="myTreeContainer9" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>לפני</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>שבועיים</td><td>_</td><td>NN</td><td>NN</td><td>M|D</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>נצפה</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>אירוע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>מינורי</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>מיתוך</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>שינה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>6</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>שעות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>בוקר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>כמו</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>כן</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ניצפו</td><td>_</td><td>VB</td><td>VB</td><td>P|3|PAST|M|F</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>אירועים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>15</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>רעד</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>כללי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>18</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>רגעי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>18</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer10" onclick="createTree10(); showHide('myTreeContainer10'); return false;">Example 10: עבר בירור ש כלל CT מוח ו - EEG ש היו תקינים ו שוחרר ל המשך מעקב . </a>
+
+<br><div id="myTreeContainer10" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>עבר</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>בירור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>1</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>כלל</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>CT</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>מוח</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ו</td><td>_</td><td>CC</td><td>CC</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>EEG</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>9</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>היו</td><td>_</td><td>COP</td><td>COP</td><td>M|P|2|IMPERATIVE|POSITIVE</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>תקינים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>11</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>שוחרר</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PUAL</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>14</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>המשך</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>מעקב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer11" onclick="createTree11(); showHide('myTreeContainer11'); return false;">Example 11: ילד עבר בירור ש כלל גם EEG ש ניצפה אירוע כיפיוני תוך כדי ה רישום ו הוחל טיפול בדפלפט ש על טיפול זה ניצפו אירועים מרובים ו במקביל נצפתה חולשת גפיים מ ימין יותר ב רגל . </a>
+
+<br><div id="myTreeContainer11" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ילד</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>2</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>עבר</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PAAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>בירור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>2</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>3</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>כלל</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>7</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>גם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>7</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>EEG</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>29</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ניצפה</td><td>_</td><td>VB</td><td>VB</td><td>P|1|FUTURE|NIFAL|M|F</td><td>16</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>אירוע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>9</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>כיפיוני</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_MF|suf_S|suf_1</td><td>9</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>תוך</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>כדי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>רישום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>הוחל</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|HUFAL</td><td>16</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>17</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>בדפלפט</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>18</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>18</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>24</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>זה</td><td>_</td><td>PRP</td><td>PRP</td><td>M|S|3|DEM</td><td>22</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>ניצפו</td><td>_</td><td>VB</td><td>VB</td><td>P|3|PAST|M|F</td><td>27</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>אירועים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>24</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>מרובים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>25</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>במקביל</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>29</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>נצפתה</td><td>_</td><td>VB</td><td>VB</td><td>F|S|3|PAST|NIFAL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>חולשת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>29</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>גפיים</td><td>_</td><td>NN</td><td>NN</td><td>P|M|F</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>מ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>33</td><td>ימין</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>32</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>34</td><td>יותר</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>32</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>35</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>29</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>36</td><td>רגל</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>35</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>37</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer12" onclick="createTree12(); showHide('myTreeContainer12'); return false;">Example 12: ה התקפים נמשכים ל פרקי זמן קצרים של כ - 5 - 10 שניות . </a>
+
+<br><div id="myTreeContainer12" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>התקפים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>נמשכים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>פרקי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>זמן</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>קצרים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>5</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>כ</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>5</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>10</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>שניות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer13" onclick="createTree13(); showHide('myTreeContainer13'); return false;">Example 13: קרקעיות עיניים תקינות למעט ה אי סדירות הקלה ש נצפתה ב עבר ו היום ב עין ימין . </a>
+
+<br><div id="myTreeContainer13" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>קרקעיות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>7</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>עיניים</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>תקינות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>2</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>למעט</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>אי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>סדירות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>הקלה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>7</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>נצפתה</td><td>_</td><td>VB</td><td>VB</td><td>F|S|3|PAST|NIFAL</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>עבר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>היום</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>15</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>עין</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>ימין</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer14" onclick="createTree14(); showHide('myTreeContainer14'); return false;">Example 14: ה אם מדווחת על יציאה מ איזון ל רוב בעת קבלת מכה או מחלת חום עם גלגול עיניים דמעת מעלה טונוס שרירים ריור יתר ו מתמוטט . </a>
+
+<br><div id="myTreeContainer14" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>אם</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>מדווחת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|PIEL</td><td>25</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>יציאה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>מ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>איזון</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>רוב</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>בעת</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>קבלת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>מכה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>או</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>מחלת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>חום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>עם</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>גלגול</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>עיניים</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>דמעת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>מעלה</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>טונוס</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>שרירים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ריור</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>יתר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>מתמוטט</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|HITPAEL</td><td>25</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer15" onclick="createTree15(); showHide('myTreeContainer15'); return false;">Example 15: לפני 6 שבועות ו לפני חודש נצפו אירועים כיפיוניים ה מתוארים כ טונים כלליים . </a>
+
+<br><div id="myTreeContainer15" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>לפני</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>4</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>6</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>שבועות</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>לפני</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>4</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>חודש</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>נצפו</td><td>_</td><td>VB</td><td>VB</td><td>P|3|PAST|NIFAL|M|F</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>אירועים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>7</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>כיפיוניים</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>8</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>מתוארים</td><td>_</td><td>BN</td><td>BN</td><td>M|P|A|PUAL</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>כ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>טונים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>כלליים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>13</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer16" onclick="createTree16(); showHide('myTreeContainer16'); return false;">Example 16: הופק נסטגמוס אופקי דו צידי גס , נמנע מ יצירת קשר עין ו מטה ראשו הצידה , מלל יחסית דל עם קושי ב שיום . </a>
+
+<br><div id="myTreeContainer16" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>הופק</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|HUFAL</td><td>8</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>נסטגמוס</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>1</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>אופקי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>דו</td><td>_</td><td>P</td><td>P</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>צידי</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_MF|suf_S|suf_1</td><td>6</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>גס</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>1</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>נמנע</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>מ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>8</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>יצירת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>קשר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>עין</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>מטה</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ראשו</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_M|suf_S|suf_3</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>הצידה</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>14</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>מלל</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>יחסית</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>20</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>דל</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>18</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>עם</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>קושי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>שיום</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_F|suf_S|suf_3</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer17" onclick="createTree17(); showHide('myTreeContainer17'); return false;">Example 17: עבר צילום שדרה ש הידגים סקוליוזיס ב צורת S גבי - מותני , עבר הערכה אורטופדית ש על פיה ה סקוליוזיס לאחר הטורקוטומיה ב ילדות ה מוקדמת . </a>
+
+<br><div id="myTreeContainer17" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>עבר</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>14</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>צילום</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>שדרה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>1</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>הידגים</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|HIFIL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>סקוליוזיס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>צורת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>S</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>גבי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>מותני</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>עבר</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PAAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>הערכה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>14</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>אורטופדית</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>15</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>15</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>פיה</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_F|suf_S|suf_3</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>סקוליוזיס</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>19</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>לאחר</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>הטורקוטומיה</td><td>_</td><td>BNT</td><td>BNT</td><td>F|S|A</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>ילדות</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>27</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>מוקדמת</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>25</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer18" onclick="createTree18(); showHide('myTreeContainer18'); return false;">Example 18: ב מידה של הישנות ה אירועים יישקל מתן למיקטל . </a>
+
+<br><div id="myTreeContainer18" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מידה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>הישנות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>אירועים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>יישקל</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|FUTURE|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>מתן</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>7</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>למיקטל</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer19" onclick="createTree19(); showHide('myTreeContainer19'); return false;">Example 19: ב עברו בריא עם עבר מיילדותי ו התפתחותי תקינים חוסן כרגיל ו לא רקע של פרכוסי חום או אפילפסיה . </a>
+
+<br><div id="myTreeContainer19" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>עברו</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_M|suf_S|suf_3</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>בריא</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>2</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>עם</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>עבר</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>7</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>מיילדותי</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>F|S|suf_MF|suf_S|suf_1</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>התפתחותי</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>F|S|suf_MF|suf_S|suf_1</td><td>7</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>תקינים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>7</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>חוסן</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>כרגיל</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>9</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>14</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>רקע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>18</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>פרכוסי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>חום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>או</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>12</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>אפילפסיה</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>18</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer20" onclick="createTree20(); showHide('myTreeContainer20'); return false;">Example 20: בקע של ה דיסקוס נגרם לרוב על ידי בלאי של ה דיסקוס ( מה ש מכונה גם התנוונות ה דיסקית ) . </a>
+
+<br><div id="myTreeContainer20" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>בקע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>דיסקוס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>נגרם</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>לרוב</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>5</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>5</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ידי</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>7</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>בלאי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>דיסקוס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>(</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>מה</td><td>_</td><td>QW</td><td>QW</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>14</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>מכונה</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|PUAL</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>גם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>16</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>התנוונות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>16</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>דיסקית</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>)</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer21" onclick="createTree21(); showHide('myTreeContainer21'); return false;">Example 21: בקע של ה דיסקוס עלול לקרות ב כל חלק של עמוד ה שדרה , אולם ה תופעה נפוצה במיוחד ב צוואר ( בקע צווארי ) ו ה גב ה תחתון ( בקע לומברי ) . </a>
+
+<br><div id="myTreeContainer21" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>בקע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>דיסקוס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>עלול</td><td>_</td><td>MD</td><td>MD</td><td>M|S|A</td><td>15</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>לקרות</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>PAAL</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>כל</td><td>_</td><td>DTT</td><td>DTT</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>חלק</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>עמוד</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>שדרה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>אולם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>תופעה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>18</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>נפוצה</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>26</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>במיוחד</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>18</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>צוואר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>(</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>בקע</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>צווארי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>)</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>15</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>28</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>גב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>26</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>תחתון</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>28</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>(</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>28</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>בקע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>31</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>33</td><td>לומברי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>32</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>34</td><td>)</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>31</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>35</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer22" onclick="createTree22(); showHide('myTreeContainer22'); return false;">Example 22: אנלדקס משתייכת ל קבוצת תרופות ש נקראת ACE inhibitors . </a>
+
+<br><div id="myTreeContainer22" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>אנלדקס</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>2</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>משתייכת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|HITPAEL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>2</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>קבוצת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>תרופות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>4</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>נקראת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|NIFAL</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ACE</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>7</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>inhibitors</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>7</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer23" onclick="createTree23(); showHide('myTreeContainer23'); return false;">Example 23: עד ה יום , גילוי מין ה עובר נבדק ב מהלך ה סקירה ה מתבצעת בין השבוע ה - 14 ל שבוע ה - 17 . </a>
+
+<br><div id="myTreeContainer23" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>עד</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>יום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>גילוי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>9</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>מין</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>עובר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>נבדק</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>מהלך</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>סקירה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>11</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>מתבצעת</td><td>_</td><td>BN</td><td>BN</td><td>F|S|A|HITPAEL</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>בין</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>השבוע</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ה</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>14</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>שבוע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ה</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>17</td><td>_</td><td>CD</td><td>CD</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer24" onclick="createTree24(); showHide('myTreeContainer24'); return false;">Example 24: זיפרקסה , כמו ריספרדל ו כמו סרוקוול , היא תכשיר נוגד פסיכוזה . </a>
+
+<br><div id="myTreeContainer24" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>זיפרקסה</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>כמו</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ריספרדל</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>כמו</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>סרוקוול</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>היא</td><td>_</td><td>PRP</td><td>PRP</td><td>F|S|3|PERS</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>תכשיר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>נוגד</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>10</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>פסיכוזה</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>10</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer25" onclick="createTree25(); showHide('myTreeContainer25'); return false;">Example 25: תסמונת טרנר היא פגם גנטי ב נשים ש יש ל הן רק כרומוזום X אחד במקום שניים . </a>
+
+<br><div id="myTreeContainer25" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>תסמונת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>15</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>טרנר</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>היא</td><td>_</td><td>PRP</td><td>PRP</td><td>F|S|3|PERS</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>פגם</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>גנטי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>4</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>נשים</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>7</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>הן</td><td>_</td><td>PRP</td><td>PRP</td><td>F|P|3|PERS</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>רק</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>13</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>כרומוזום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>9</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>X</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>אחד</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|PIEL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>במקום</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>שניים</td><td>_</td><td>CD</td><td>CD</td><td>M|P</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer26" onclick="createTree26(); showHide('myTreeContainer26'); return false;">Example 26: פעימות לב חדריות נוספות ש לא קשורות ל מחלת לב מבנית , או ש מתרחשות לאחר אוטם לב , אינן מסוכנות , ו יש לטפל ב הן רק כאשר הן מפריעות ו גורמות ל תחושה של דפיקות לב . </a>
+
+<br><div id="myTreeContainer26" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>פעימות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>4</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>לב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>חדריות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>1</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>נוספות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>23</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>4</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>7</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>קשורות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>מחלת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>לב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>מבנית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>9</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>או</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>מתרחשות</td><td>_</td><td>VB</td><td>VB</td><td>F|P|A|BEINONI|HITPAEL</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>לאחר</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>אוטם</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>לב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>אינן</td><td>_</td><td>COP</td><td>COP</td><td>F|P|3|BEINONI|NEGATIVE</td><td>21</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>מסוכנות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>13</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>32</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>23</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>לטפל</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>PIEL</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>25</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>הן</td><td>_</td><td>PRP</td><td>PRP</td><td>F|P|3|PERS</td><td>26</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>רק</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>29</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>כאשר</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>הן</td><td>_</td><td>PRP</td><td>PRP</td><td>F|P|3|PERS</td><td>31</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>מפריעות</td><td>_</td><td>VB</td><td>VB</td><td>F|P|A|BEINONI|HIFIL</td><td>32</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>33</td><td>גורמות</td><td>_</td><td>VB</td><td>VB</td><td>F|P|A|BEINONI|PAAL</td><td>32</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>34</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>33</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>35</td><td>תחושה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>34</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>36</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>35</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>37</td><td>דפיקות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>36</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>38</td><td>לב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>37</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>39</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>32</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer27" onclick="createTree27(); showHide('myTreeContainer27'); return false;">Example 27: ב מקרה של סרטן ב שלפוחית ה שתן ( CIS ) יש צורך ב מעקב ממושך . </a>
+
+<br><div id="myTreeContainer27" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מקרה</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>סרטן</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>שלפוחית</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>שתן</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>(</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>CIS</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>)</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>צורך</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>12</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>מעקב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ממושך</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>15</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer28" onclick="createTree28(); showHide('myTreeContainer28'); return false;">Example 28: תופעות ה לוואי ש אתה מתאר אכן משקפות חסימה ש לא אמורה להיות לאחר סדרת ה טיפולים ש פירטת . </a>
+
+<br><div id="myTreeContainer28" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>תופעות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>לוואי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>1</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>אתה</td><td>_</td><td>PRP</td><td>PRP</td><td>M|S|2|PERS</td><td>6</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>מתאר</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|PIEL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>אכן</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>8</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>משקפות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>6</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>חסימה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>9</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>12</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>אמורה</td><td>_</td><td>MD</td><td>MD</td><td>F|S|A</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>להיות</td><td>_</td><td>COP-TOINFINITIVE</td><td>COP-TOINFINITIVE</td><td>POSITIVE</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>לאחר</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>סדרת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>טיפולים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>17</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>פירטת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|2|PAST|PIEL</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer29" onclick="createTree29(); showHide('myTreeContainer29'); return false;">Example 29: ב שלב זה יש להמשיך ב מעקב , לבצע בדיקות אולטרסאונד תקופתיות משולבות עם ציסטוסקופיה על פי פרוטוקול ה רופא ה מטפל . </a>
+
+<br><div id="myTreeContainer29" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>שלב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>זה</td><td>_</td><td>PRP</td><td>PRP</td><td>M|S|3|DEM</td><td>2</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>להמשיך</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>HIFIL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>מעקב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>לבצע</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>PIEL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>בדיקות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>9</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>אולטרסאונד</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>תקופתיות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>10</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>משולבות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>10</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>עם</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ציסטוסקופיה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>15</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>פי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>16</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>פרוטוקול</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>רופא</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>18</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>מטפל</td><td>_</td><td>BN</td><td>BN</td><td>M|S|A|PIEL</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer30" onclick="createTree30(); showHide('myTreeContainer30'); return false;">Example 30: יש להניח כי תוכל לשלב טיפול תרופתי ש עשוי להקל על ה חסימה ול ה קשיים ב ריקון באמצעות הורדת ה טונוס ה שרירי ב מערכת ה שתן ה תחתונה . </a>
+
+<br><div id="myTreeContainer30" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>להניח</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>HIFIL</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>כי</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>2</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>תוכל</td><td>_</td><td>MD</td><td>MD</td><td>F|S|3|FUTURE</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>לשלב</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>PIEL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>תרופתי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>6</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>6</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>עשוי</td><td>_</td><td>MD</td><td>MD</td><td>M|S|A</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>להקל</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>HIFIL</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>10</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>חסימה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ול</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>קשיים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ריקון</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>באמצעות</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>הורדת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>טונוס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>שרירי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>22</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>מערכת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>28</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>שתן</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>26</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>תחתונה</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>26</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer31" onclick="createTree31(); showHide('myTreeContainer31'); return false;">Example 31: ה תסמינים ש את מתארת , מקורם יכול להיות ב מחלה וירלית חולפת ש גורמת ל כאבי שרירים ו חום . </a>
+
+<br><div id="myTreeContainer31" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>תסמינים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>8</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>2</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>את</td><td>_</td><td>AT</td><td>AT</td><td>_</td><td>5</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>מתארת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|PIEL</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>מקורם</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_M|suf_P|suf_3</td><td>8</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>יכול</td><td>_</td><td>MD</td><td>MD</td><td>M|S|A|BEINONI</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>להיות</td><td>_</td><td>COP-TOINFINITIVE</td><td>COP-TOINFINITIVE</td><td>POSITIVE</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>9</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>מחלה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>וירלית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>11</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>חולפת</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>11</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>11</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>גורמת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|PAAL</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>כאבי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>שרירים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>19</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>חום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>19</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer32" onclick="createTree32(); showHide('myTreeContainer32'); return false;">Example 32: ב מיפוי של בלוטת ה תריס נבדקת קליטה של יוד ב בלוטה . </a>
+
+<br><div id="myTreeContainer32" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מיפוי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>בלוטת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>תריס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>נבדקת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>קליטה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>7</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>יוד</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>בלוטה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer33" onclick="createTree33(); showHide('myTreeContainer33'); return false;">Example 33: אזורים כ אלה ב דרך כלל שפירים , אך מצריכים המשך בירור על ידי ביופסיית מחט ( FNA ) . </a>
+
+<br><div id="myTreeContainer33" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>אזורים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>9</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>כ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>אלה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>דרך</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>כלל</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>שפירים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>1</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>אך</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>מצריכים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|HIFIL</td><td>9</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>המשך</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>10</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>בירור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>10</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ידי</td><td>_</td><td>NNT</td><td>NNT</td><td>F|P</td><td>13</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ביופסיית</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>מחט</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>(</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>FNA</td><td>_</td><td>FW</td><td>FW</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>)</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer34" onclick="createTree34(); showHide('myTreeContainer34'); return false;">Example 34: ריבוי תאי דם לבנים מ סוג לימפוציטים ישנו רק ב דופן ה קיבה או ה מעי ה דק ב נוכחות ה חיידק ה הליקובקטר פילורי . </a>
+
+<br><div id="myTreeContainer34" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ריבוי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>8</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>תאי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>דם</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>לבנים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>2</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>מ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>סוג</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>לימפוציטים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ישנו</td><td>_</td><td>VB</td><td>VB</td><td>P|3|PAST|PAAL|M|F</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>רק</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>10</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>דופן</td><td>_</td><td>NNT</td><td>NNT</td><td>S|M|F</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>קיבה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>או</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>8</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>מעי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>דק</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>16</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>נוכחות</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>חיידק</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>הליקובקטר</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>22</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>פילורי</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>22</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer35" onclick="createTree35(); showHide('myTreeContainer35'); return false;">Example 35: המשך ב טיפול אנטיביוטי ו ב מעקב אצל ה אורולוג . </a>
+
+<br><div id="myTreeContainer35" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>המשך</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>אנטיביוטי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>3</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>מעקב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>אצל</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>אורולוג</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer36" onclick="createTree36(); showHide('myTreeContainer36'); return false;">Example 36: ב מידה ו ה שרירים של ה גב ה עליון לא היו חזקי ו מאומנים מספיק יתכן ו ה טיפול ב תינוק יגרום ל כאבם אלו . </a>
+
+<br><div id="myTreeContainer36" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מידה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>12</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>שרירים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>3</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>גב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>עליון</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>8</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>12</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>היו</td><td>_</td><td>COP</td><td>COP</td><td>M|P|2|IMPERATIVE|POSITIVE</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>חזקי</td><td>_</td><td>VB</td><td>VB</td><td>F|S|2|IMPERATIVE|PAAL</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>מאומנים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|PUAL</td><td>14</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>מספיק</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>17</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>יתכן</td><td>_</td><td>MD</td><td>MD</td><td>_</td><td>14</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>23</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>תינוק</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>יגרום</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|FUTURE|PAAL</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>כאבם</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_M|suf_P|suf_3</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>אלו</td><td>_</td><td>PRP</td><td>PRP</td><td>P|3|DEM|M|F</td><td>25</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer37" onclick="createTree37(); showHide('myTreeContainer37'); return false;">Example 37: ראשית ערכים אלה של רוחב אגני כלייה בהחלט גבוליים ו לא גבוהים ב אופן חמור . </a>
+
+<br><div id="myTreeContainer37" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ראשית</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>10</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ערכים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>אלה</td><td>_</td><td>PRP</td><td>PRP</td><td>P|3|DEM|M|F</td><td>2</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>רוחב</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>אגני</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>כלייה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>בהחלט</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>10</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>גבוליים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>10</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>12</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>גבוהים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|P</td><td>10</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>אופן</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>חמור</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>14</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer38" onclick="createTree38(); showHide('myTreeContainer38'); return false;">Example 38: אם מימצא זה יחיד לא סביר ש תקבלי המלצה ל ביצוע דיקור מי שפיר . </a>
+
+<br><div id="myTreeContainer38" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>אם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מימצא</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>זה</td><td>_</td><td>PRP</td><td>PRP</td><td>M|S|3|DEM</td><td>2</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>יחיד</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>6</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>סביר</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>4</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>תקבלי</td><td>_</td><td>VB</td><td>VB</td><td>F|S|2|FUTURE|PAAL</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>המלצה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>8</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ביצוע</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>דיקור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>מי</td><td>_</td><td>QW</td><td>QW</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>שפיר</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer39" onclick="createTree39(); showHide('myTreeContainer39'); return false;">Example 39: סביר יותר ש ה נשירה היא מ חסר ברזל , ו כן יש חסר מסויים אם לא נטפל ב חסר תתפתח אנמיה . </a>
+
+<br><div id="myTreeContainer39" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>סביר</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>יותר</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>1</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>נשירה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>7</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>היא</td><td>_</td><td>PRP</td><td>PRP</td><td>F|S|3|PERS</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>מ</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>11</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>חסר</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ברזל</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>כן</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>13</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>11</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>חסר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>13</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>מסויים</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>14</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>אם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>18</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>נטפל</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>חסר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>תתפתח</td><td>_</td><td>VB</td><td>VB</td><td>F|S|3|FUTURE|HITPAEL</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>אנמיה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer40" onclick="createTree40(); showHide('myTreeContainer40'); return false;">Example 40: כאשר מופיעים גלי חום , בין עם הזעות ו בין ב תחושה בלבד , הם תמיד מלווים ב התקפים של דופק מהיר ( מקצועית שמם - " פאלפיטציות = דופק מהיר ש חשים אות הוא~ " ) . </a>
+
+<br><div id="myTreeContainer40" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>כאשר</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מופיעים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|HIFIL</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>גלי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>2</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>חום</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>בין</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>9</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>עם</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>הזעות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>בין</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>9</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>תחושה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>בלבד</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>12</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>הם</td><td>_</td><td>PRP</td><td>PRP</td><td>M|P|3|PERS</td><td>17</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>תמיד</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>17</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>מלווים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|HIFIL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>17</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>התקפים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>18</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>דופק</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>מהיר</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>21</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>(</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>מקצועית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>25</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>שמם</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>M|S|suf_M|suf_P|suf_3</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>-</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>"</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>פאלפיטציות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>=</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>28</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>דופק</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>29</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>מהיר</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>30</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>30</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>33</td><td>חשים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|PAAL</td><td>32</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>34</td><td>אות</td><td>_</td><td>AT</td><td>AT</td><td>_</td><td>33</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>35</td><td>הוא~</td><td>_</td><td>S_PRN</td><td>S_PRN</td><td>M|S|3</td><td>34</td><td>at_infl</td><td>_</td><td>_</td></tr>
+<tr><td>36</td><td>"</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>29</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>37</td><td>)</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>38</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer41" onclick="createTree41(); showHide('myTreeContainer41'); return false;">Example 41: היא איננה גורמת ל נזק קרדיאלי אלא מהווה תגובה נאותה של ה לב ל שינוי ה הורמונלי ה אמור . </a>
+
+<br><div id="myTreeContainer41" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>היא</td><td>_</td><td>PRP</td><td>PRP</td><td>F|S|3|PERS</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>איננה</td><td>_</td><td>COP</td><td>COP</td><td>F|S|3|BEINONI|NEGATIVE</td><td>3</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>גורמת</td><td>_</td><td>VB</td><td>VB</td><td>F|S|A|BEINONI|PAAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>נזק</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>קרדיאלי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>5</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>אלא</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>מהווה</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|PIEL</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>תגובה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>נאותה</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>9</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>לב</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>שינוי</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>14</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>הורמונלי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>15</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>אמור</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>15</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer42" onclick="createTree42(); showHide('myTreeContainer42'); return false;">Example 42: ב כל מקרה מומלץ גם לשלול הפרעה ב תפקודי בלוטת ה תריס ש לעתים מלווה ל תופעה . </a>
+
+<br><div id="myTreeContainer42" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>כל</td><td>_</td><td>DTT</td><td>DTT</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>מקרה</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>מומלץ</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|HUFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>גם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>4</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>לשלול</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>PAAL</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>הפרעה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>6</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>תפקודי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>בלוטת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>תריס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>9</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>לעתים</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>15</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>מלווה</td><td>_</td><td>VB</td><td>VB</td><td>M|S|A|BEINONI|HIFIL</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>15</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>תופעה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer43" onclick="createTree43(); showHide('myTreeContainer43'); return false;">Example 43: יש טעם ב בדיקה אורתודונטית , אם יש אינדיקציה רפואית או אסטטית ל טיפול . </a>
+
+<br><div id="myTreeContainer43" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>11</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>טעם</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>1</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>בדיקה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>אורתודונטית</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>F|S|suf_MF|suf_S|suf_1</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>אם</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>11</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>אינדיקציה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>8</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>רפואית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>9</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>או</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>אסטטית</td><td>_</td><td>JJT</td><td>JJT</td><td>F|S</td><td>11</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>12</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>טיפול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer44" onclick="createTree44(); showHide('myTreeContainer44'); return false;">Example 44: אפשר להחליף את גבס ב קיבוע ב חומר פלסטי . </a>
+
+<br><div id="myTreeContainer44" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>אפשר</td><td>_</td><td>MD</td><td>MD</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>להחליף</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>HIFIL</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>את</td><td>_</td><td>AT</td><td>AT</td><td>_</td><td>2</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>גבס</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>קיבוע</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>חומר</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>פלסטי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>8</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer45" onclick="createTree45(); showHide('myTreeContainer45'); return false;">Example 45: הסברה ל התקנה ב מחזור היא ש תעלת צוואר ה רחם פתוחה יותר , ו ש לאחר ה מחזור ברור ש ה אשה לא ב הריון . </a>
+
+<br><div id="myTreeContainer45" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>הסברה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>התקנה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>מחזור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>היא</td><td>_</td><td>COP</td><td>COP</td><td>F|S|3|BEINONI|POSITIVE</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>15</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>תעלת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>12</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>צוואר</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>רחם</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>פתוחה</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>7</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>יותר</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>12</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>15</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>לאחר</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>20</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>19</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>מחזור</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>17</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>ברור</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>16</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>20</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>אשה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>25</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>23</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>הריון</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>15</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer46" onclick="createTree46(); showHide('myTreeContainer46'); return false;">Example 46: ה מדבקות עובדות בדיוק כמו גללות ו אמורות למנוע התפתחות של ציסטות . </a>
+
+<br><div id="myTreeContainer46" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>מדבקות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>עובדות</td><td>_</td><td>VB</td><td>VB</td><td>F|P|A|BEINONI|PAAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>בדיוק</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>3</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>כמו</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>גללות</td><td>_</td><td>BNT</td><td>BNT</td><td>F|P|A</td><td>7</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>אמורות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>7</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>למנוע</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>PAAL</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>התפתחות</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>9</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>10</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ציסטות</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer47" onclick="createTree47(); showHide('myTreeContainer47'); return false;">Example 47: על פניו נראה ש מדובר ב בעיה ב מפרק ה ירך ה שמאלי . </a>
+
+<br><div id="myTreeContainer47" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>על</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>פניו</td><td>_</td><td>NN_S_PP</td><td>NN_S_PP</td><td>P|M|F|suf_M|suf_S|suf_3</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>נראה</td><td>_</td><td>VB</td><td>VB</td><td>M|S|3|PAST|NIFAL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>ש</td><td>_</td><td>REL-SUBCONJ</td><td>REL-SUBCONJ</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>מדובר</td><td>_</td><td>JJT</td><td>JJT</td><td>M|S</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>5</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>בעיה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>6</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>ב</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>7</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>מפרק</td><td>_</td><td>NNT</td><td>NNT</td><td>M|S</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>11</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>ירך</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>9</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>ה</td><td>_</td><td>DEF</td><td>DEF</td><td>_</td><td>13</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>שמאלי</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>9</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer48" onclick="createTree48(); showHide('myTreeContainer48'); return false;">Example 48: עדיף בהחלט להתקין התקן תוך רחמי ו עדיף יותר מירנה . </a>
+
+<br><div id="myTreeContainer48" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>עדיף</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>בהחלט</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>1</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>להתקין</td><td>_</td><td>VB-TOINFINITIVE</td><td>VB-TOINFINITIVE</td><td>HIFIL</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>התקן</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>3</td><td>OBJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>תוך</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>רחמי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>5</td><td>MW</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>ו</td><td>_</td><td>CONJ</td><td>CONJ</td><td>_</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>עדיף</td><td>_</td><td>JJ</td><td>JJ</td><td>M|S</td><td>7</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>יותר</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>8</td><td>ADV</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>מירנה</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer49" onclick="createTree49(); showHide('myTreeContainer49'); return false;">Example 49: ישנ הן~ סיבות רבות ל שיעול : דלקת ריאות , אלרגיה , מחלה ריאתית אחרת , אסטמה , נזלת אלרגית או לא , רפלוקס של מיצי קיבה , תרופות וכ ו' . </a>
+
+<br><div id="myTreeContainer49" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>ישנ</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>הן~</td><td>_</td><td>S_PRN</td><td>S_PRN</td><td>F|P|3</td><td>1</td><td>prep_infl</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>סיבות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>1</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>רבות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>3</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>ל</td><td>_</td><td>PREPOSITION</td><td>PREPOSITION</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>שיעול</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>5</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>:</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>דלקת</td><td>_</td><td>NNT</td><td>NNT</td><td>F|S</td><td>21</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>9</td><td>ריאות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>8</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>10</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>11</td><td>אלרגיה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>21</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>12</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>13</td><td>מחלה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>21</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>14</td><td>ריאתית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>13</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>15</td><td>אחרת</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>13</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>16</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>17</td><td>אסטמה</td><td>_</td><td>NNP</td><td>NNP</td><td>_</td><td>21</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>18</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>21</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>19</td><td>נזלת</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>21</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>20</td><td>אלרגית</td><td>_</td><td>JJ</td><td>JJ</td><td>F|S</td><td>19</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>21</td><td>או</td><td>_</td><td>CC-COORD</td><td>CC-COORD</td><td>_</td><td>29</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>22</td><td>לא</td><td>_</td><td>RB</td><td>RB</td><td>_</td><td>24</td><td>MOD</td><td>_</td><td>_</td></tr>
+<tr><td>23</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>24</td><td>רפלוקס</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>21</td><td>CONJ</td><td>_</td><td>_</td></tr>
+<tr><td>25</td><td>של</td><td>_</td><td>POS</td><td>POS</td><td>_</td><td>24</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>26</td><td>מיצי</td><td>_</td><td>NNT</td><td>NNT</td><td>M|P</td><td>25</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>27</td><td>קיבה</td><td>_</td><td>NN</td><td>NN</td><td>F|S</td><td>26</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>28</td><td>,</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>29</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>29</td><td>תרופות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>30</td><td>וכ</td><td>_</td><td>IN</td><td>IN</td><td>_</td><td>29</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>31</td><td>ו'</td><td>_</td><td>NN</td><td>NN</td><td>M|S</td><td>30</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>32</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>1</td><td>dep</td><td>_</td><td>_</td></tr>
+</table><a href="#myTreeContainer50" onclick="createTree50(); showHide('myTreeContainer50'); return false;">Example 50: הרבה זקיקים מופיעים כאשר יש שחלות פוליציסטיות . </a>
+
+<br><div id="myTreeContainer50" style="display: none;"></div>
+<p><p><table><tr><td>1</td><td>הרבה</td><td>_</td><td>DTT</td><td>DTT</td><td>_</td><td>2</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>2</td><td>זקיקים</td><td>_</td><td>NN</td><td>NN</td><td>M|P</td><td>3</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>3</td><td>מופיעים</td><td>_</td><td>VB</td><td>VB</td><td>M|P|A|BEINONI|HIFIL</td><td>0</td><td>ROOT</td><td>_</td><td>_</td></tr>
+<tr><td>4</td><td>כאשר</td><td>_</td><td>CC-SUB</td><td>CC-SUB</td><td>_</td><td>3</td><td>COM</td><td>_</td><td>_</td></tr>
+<tr><td>5</td><td>יש</td><td>_</td><td>EX</td><td>EX</td><td>_</td><td>4</td><td>dep</td><td>_</td><td>_</td></tr>
+<tr><td>6</td><td>שחלות</td><td>_</td><td>NN</td><td>NN</td><td>F|P</td><td>5</td><td>SBJ</td><td>_</td><td>_</td></tr>
+<tr><td>7</td><td>פוליציסטיות</td><td>_</td><td>JJ</td><td>JJ</td><td>F|P</td><td>6</td><td>ADJ</td><td>_</td><td>_</td></tr>
+<tr><td>8</td><td>.</td><td>_</td><td>PUNC</td><td>PUNC</td><td>_</td><td>3</td><td>dep</td><td>_</td><td>_</td></tr>
+</table></body></html> 

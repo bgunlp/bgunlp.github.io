@@ -1,0 +1,100 @@
+<HTML>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<link rel="stylesheet" href="/archive/nlp11/nlp.css" type="text/css" media="all"> 
+<title>BGU NLP - EasyFirst Package for the Medical Domain</title> 
+</head>
+
+<BODY>
+<BR>
+<h1>BGU NLP -  Morphological Disambiguation Package for the Medical Domain</h1>
+<h2>Medical Lexicon by Raphael Cohen</h2>
+<h3>August 2012</h3>
+
+
+<p>This is an extension of the Morphological Disambiguator (Tagger) by Adler et al.:
+<ul>
+<li>Meni Adler and Michael Elhadad,
+<i>An Unsupervised Morpheme-Based HMM for Hebrew Morphological Disambiguation</i>, ACL 2006
+<a href="https://aclanthology.org/P06-1084/">pdf</a>.
+
+<li>Meni Adler, Yoav Goldberg, David Gabay and Michael Elhadad, 
+<i>Unsupervised Lexicon-Based Resolution of Unknown Words for Full Morphological Analysis</i>, ACL 2008
+<a href="https://aclanthology.org/P08-1083/">pdf</a>
+
+<li>Yoav Goldberg, Meni Adler and Michael Elhadad, 
+<i>EM Can Find Pretty Good HMM POS-Taggers (When Given a Good Start)</i>, ACL 2008
+<a href="https://aclanthology.org/P08-1085/">pdf</a>
+</ul>
+
+The tagger itself relies on the lexicon and morphological analyzer
+from the <a href="http://www.mila.cs.technion.ac.il/mila/eng/index.html">Mila
+Knowledge Center</a>.
+
+<hr>
+<ol>
+<li><a href="#license">License</a>
+<li><a href="#download">Download</a>
+<li><a href="#usage">Usage</a>
+</ol>
+<hr>
+
+<a name="license"></a>
+<h3>License</h3>
+
+Morphological Disambiguation Package for the Medical Domain is distributed under a GPL license.</p>
+
+
+<pre>
+    EasyFirst is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    See the <a href="http://www.gnu.org/licenses/">GNU General Public License</a>.
+</pre>
+
+
+<a name="download"></a>
+<h3>Download</h3>
+
+Tagger + precompiled medical lexicon (contact us).<BR>
+
+The prerequisites are java 1.6.
+
+
+<a name="usage"></a>
+<h3>Use</h3>
+
+<li>Tag a file or a directory with morphological tags in bitmask form:
+
+<pre>
+Usage:    tagMedical.sh [input file/dir] [output file/dir]
+Example:  tagMedical.sh  input input.tagged
+
+</pre>
+</li>
+
+<li>Resolve Bitmask (optional)
+
+<pre>
+
+Usage:   python resolve_bitmask.py [input file]
+Example: python resolve_bitmask.py input.tagged
+
+- This will resolve the bitmask into human readable form (works only for a single file).
+
+</pre>
+
+
+<hr> 
+<i>Last modified August 7, 2012</i> 
+
+<br>
+</HTML>
+</BODY>
+

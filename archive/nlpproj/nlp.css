@@ -1,0 +1,144 @@
+body {
+    margin: 0 auto;
+    padding-right: 1em;
+    padding-left: 1em;
+    max-width: 60em; 
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: black;
+    font-family: Verdana, sans-serif;
+    font-size: 100%;
+    line-height: 140%;
+    color: #333; 
+}
+
+pre {
+    border: 1px dotted gray;
+    background-color: #ececec;
+    color: #1111111;
+    padding: 0.5em;
+}
+
+code {
+    font-family: monospace;
+}
+
+h1 a, h2 a, h3 a, h4 a, h5 a { 
+    text-decoration: none;
+    color: #7a5ada; 
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: verdana;
+    font-weight: bold;
+    border-bottom: 1px dotted black;
+    color: #7a5ada; 
+}
+
+h1 {
+    font-size: 130%;
+}
+
+h2 {
+    font-size: 110%;
+}
+
+h3 {
+    font-size: 95%;
+}
+
+h4 {
+    font-size: 90%;
+    font-style: italic;
+}
+
+h5 {
+    font-size: 90%;
+    font-style: italic;
+}
+
+h1.title {
+    font-size: 200%;
+    font-weight: bold;
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+    text-align: left;
+    border: none;
+}
+
+dt code {
+    font-weight: bold;
+}
+dd p {
+    margin-top: 0;
+}
+
+#top-menu-container {
+    background-color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    position:fixed;
+    top: 0;
+    width: 60em;
+}
+
+#top-menu-background{
+    background-color: #361696;
+}
+
+#top-menu {
+    list-style: none;
+    border-right:1px solid #fff;
+    display: inline-block;
+    padding: 0;
+    margin : 5px 0;
+    line-height: 20px;
+}
+
+.menu-item {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 0 15px;
+    border-left:1px solid #fff;
+}
+
+.menu-item-link{
+    text-decoration: none;
+    color: #ddd;
+    cursor: pointer
+}
+
+#header {
+    text-align: center;
+    padding: 45px 0 0 0;
+    margin: 10px 0;
+}
+
+#page-title{
+    font-family: chasm;
+    color: blue;
+}
+
+#content {
+    height: 100%;
+    width: 100%;
+    border-style: none;
+}
+
+#footer {
+    padding-top: 1em;
+    font-size: 13px;
+}
+
+.content-section{
+    display: none;
+}
+
+.show-it{
+    display:block;
+}
+
+#publications li, #theses li, #demos li{
+    margin-bottom: 1em;
+}

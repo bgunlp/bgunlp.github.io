@@ -1,0 +1,17 @@
+
+This archive contains the files which were used to run the embedding POS tagging improvment experiment. The experiment was ran using the CRFSuite package:
+http://www.chokkan.org/software/crfsuite/
+
+The archive contains the following files and directories:
+
+- CRFSuiteFiles:
+
+Train and test files, containing hebrew embeddings as features, in CRFSuite format.
+
+- model: 
+
+The already trained CRFSuite models which were produced by my experiment.
+
+- logFiles:
+
+The output of the experiments as were output by the run on my machine.

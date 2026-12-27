@@ -1,0 +1,95 @@
+<HTML>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<link rel="stylesheet" href="/archive/nlp11/nlp.css" type="text/css" media="all"> 
+<title>BGU NLP - EasyFirst Package for the Medical Domain</title> 
+</head>
+
+<BODY>
+<h1>BGU NLP - EasyFirst Package for the Medical Domain</h1>
+<h2>Raphael Cohen and Michael Elhadad</h2>
+<h3>March 2012</h3>
+
+
+<p>This is an implemention of EasyFirst parser with a precompiled model for the biomedical domain trained on the <a href="http://geniaproject.org">Genia Treebank</a>.
+
+<hr>
+<ol>
+<li><a href="#license">License</a>
+<li><a href="#download">Download</a>
+<li><a href="#usage">Usage</a>
+</ol>
+<hr>
+
+
+<p>
+The package is based
+on <a href="https://aclanthology.org/N10-1115/">Yoav Goldberg's implementation of EasyFirst Parser</a>.
+
+<p>
+It is based on POS tagging preprocessing using <a href="http://www.nactem.ac.uk/GENIA/tagger/">GeniaTagger</a> by Tsuruoka et al.
+<BR>Download and install separately</p>
+
+
+<a name="license"></a>
+<h3>License</h3>
+
+EasyFirst Package for the Medical Domain is distributed under a GPL license.</p>
+
+<pre>
+    EasyFirst is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    See the <a href="http://www.gnu.org/licenses/">GNU General Public License</a>.
+</pre>
+
+The precompiled model is trained with the <a href="http://geniaproject.org">Genia Treebank</a>, see their website for licensing.
+
+<a name="download"></a>
+<h3>Download</h3>
+
+<a href ="https://github.com/bgunlp/bgunlp.github.io/releases/download/archive-packages/sdparser_medical.zip">EasyFirst + precompiled model for Genia</a>.<BR>
+
+The prerequisites are java 1.6 and python (it has been tested with Python 2.7) and <a href="http://nactem.ac.uk/GENIA/tagger/geniatagger-3.0.1.tar.gz">GeniaTagger</a>.
+
+
+<a name="usage"></a>
+<h3>Use</h3>
+
+<li>Generate the POS input:
+
+
+<pre>
+Usage:    geniatagger [textFile] > [posTextFile]
+Example:  geniatagger file.txt > fileWithPOS.txt
+-
+    This should be run in the local directory where genia tagger is installed.
+
+</pre>
+</li>
+
+<li>Run Parser
+
+<pre>
+
+% cat fileWithPOS.txt | python transformGeniaPOStoConllx.py | python sdparser.py -conll -noextra
+
+- This will output the parsed sentences in conll format to the stdout (screen).
+
+</pre>
+
+
+<hr> 
+<i>Last modified March 13, 2012</i><br/>
+<i>Updated December 30, 2020</i>
+
+<br>
+</HTML>
+</BODY>
+
