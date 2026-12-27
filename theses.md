@@ -55,5 +55,5 @@ PhD and MSc theses advised by Michael Elhadad. All are from Ben-Gurion Universit
 * **Mark Kharitonov** (1999). [CFUF: A Fast Interpreter for the Functional Unification Formalism]({{ "/theses/mark-kharitonov-msc-1999.pdf" | relative_url }})
 * **Marina Markus** (1998). Development of Visual Languages
 * **Regina Barzilay** (1997). [Lexical Chains for Summarization]({{ "/archive/barzilay.pdf" | relative_url }})
-* **Yael Dahan Netzer** (1997). Design and Evaluation of a Functional Input Specification Language for the Generation of Bilingual Nominal Expressions (Hebrew/English)
+* **Yael Dahan Netzer** (1997). [HUGG - Unification-based Grammar for the Generation of Hebrew Noun Phrases: Design and Evaluation of a Functional Input Specification Language for the Generation of Bilingual Nominal Expressions (Hebrew/English)]({{ "/theses/yael-netzer-msc-1997.pdf" | relative_url }}) (in Hebrew)
 * **Rinat Gedalia** (1997). Automatic Business Letter Composition
