@@ -83,6 +83,7 @@ Clinicians often copy text from earlier notes into new ones. We measured redunda
 
 ### Theses
 
+* Shachar Narouz. [Multi-Stage Text-to-SQL Pipeline for EHR Data]({{ "/theses/shachar-narouz-msc-2026.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2026.
 * Stas Rodov. [Semantic Parsing for Text-to-SQL with Temporal Semantics via Intermediary Language]({{ "/theses/stas-rodov-msc-2026.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2026.
 * Rina Galperin. [Cross-Lingual UMLS Named Entity Linking]({{ "/theses/rina-galperin-msc-2021.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2021.
 * Yonatan Bitton. [Natural Language Processing in Healthcare]({{ "/theses/yonatan-bitton-msc-2020.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2020.

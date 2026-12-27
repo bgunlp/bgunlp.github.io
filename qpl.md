@@ -87,6 +87,7 @@ QPL also appears easier to check. In a small experiment with four software engin
 * Moran Mahabi. [Text-to-SQL with Semantic Decomposition and Recursive Composition]({{ "/theses/moran-mahabi-msc-2024.pdf" | relative_url }}). MSc thesis, The Open University of Israel, 2024.
 * Stas Rodov. [Semantic Parsing for Text-to-SQL with Temporal Semantics via Intermediary Language]({{ "/theses/stas-rodov-msc-2026.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2026.
 * Eden Afouri. [Reinforcement Learning for Schema-Grounded Question Decomposition in Text-to-SQL]({{ "/theses/eden-afouri-msc-2026.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2026.
+* Shachar Narouz. [Multi-Stage Text-to-SQL Pipeline for EHR Data]({{ "/theses/shachar-narouz-msc-2026.pdf" | relative_url }}). MSc thesis, Ben-Gurion University, 2026.
 
 ### Citation
 
