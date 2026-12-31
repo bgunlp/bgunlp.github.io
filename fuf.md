@@ -12,7 +12,21 @@ permalink: /fuf/
 
 FUF was developed by Michael Elhadad, and SURGE by Michael Elhadad and Jacques Robin, between 1987 and 1994.
 
-[Download FUF 5.4 and SURGE 2.2]({{ "/fuf/fuf54.zip" | relative_url }}) (source, updated December 2026) · [GitHub](https://github.com/melhadad/fuf) · [FUF manual]({{ "/fuf/fuf-manual-5.2.pdf" | relative_url }}) (PDF, version 5.2)
+[Download FUF 5.4 and SURGE 2.4]({{ "/fuf/fuf54-surge24.zip" | relative_url }}) (source, December 2026) · [GitHub](https://github.com/melhadad/fuf) · [FUF manual]({{ "/fuf/fuf-manual-5.2.pdf" | relative_url }}) (PDF, version 5.2)
+
+### New: SURGE 2.4 (December 2026)
+
+SURGE 2.4 corrects errors of SURGE 2.2, adds constructions and has a better morphology. It can now also say sentences like these:
+
+* *"Which letter did Ruth open?"*, *"It was Ruth who opened the letter."*, *"This letter, Ruth opened."*
+* *"Ruth only opened the letter."*, *"Ruth, however, slept."*, *"Ruth slept, didn't she?"*
+* *"There seems to be a problem."*, *"The more Ruth sleeps, the happier she is."*
+
+The tense can be given directly, or as a temporal pattern: how the times of event, reference and speech follow each other.
+
+Inputs written for SURGE 2.2 can still be used, but some defaults have changed: for example, contractions such as *"didn't"* are now the default. Some of the improvements follow SURGE 2.3 by Charles Callaway. See [what is new in SURGE 2.4](https://github.com/melhadad/fuf/blob/main/surge/doc/update.2.4.md), with example inputs.
+
+SURGE 2.2 is still available: [source]({{ "/fuf/fuf54.zip" | relative_url }}) · [on GitHub](https://github.com/melhadad/fuf/tree/surge-2.2).
 
 ### Example
 
@@ -37,17 +51,17 @@ This is the quickest way to try FUF and SURGE. Each download is a single program
 
 | System | Download | Requires |
 |---|---|---|
-| Mac | [surge-mac-arm64]({{ "/fuf/surge-mac-arm64-2026-12-27.zip" | relative_url }}) (12 MB) | Apple silicon (M1 or later), macOS 12 or later |
-| Windows | [surge-windows-x64]({{ "/fuf/surge-windows-x64-2026-12-27.zip" | relative_url }}) (13 MB) | 64-bit Windows 10 or later |
-| Linux | [surge-linux-x64]({{ "/fuf/surge-linux-x64-2026-12-27.zip" | relative_url }}) (13 MB) | 64-bit Intel or AMD processor, glibc 2.35 or later (such as Ubuntu 22.04) |
+| Mac | [surge-mac-arm64]({{ "/fuf/surge-mac-arm64-2026-12-30.zip" | relative_url }}) (12 MB) | Apple silicon (M1 or later), macOS 12 or later |
+| Windows | [surge-windows-x64]({{ "/fuf/surge-windows-x64-2026-12-30.zip" | relative_url }}) (13 MB) | 64-bit Windows 10 or later |
+| Linux | [surge-linux-x64]({{ "/fuf/surge-linux-x64-2026-12-30.zip" | relative_url }}) (13 MB) | 64-bit Intel or AMD processor, glibc 2.35 or later (such as Ubuntu 22.04) |
 
-All three were built on December 27, 2026, with SBCL 2.6.11 (released November 29, 2026). They contain FUF 5.4, SURGE 2.2, the SURGE test inputs and a notebook.
+All three were built on December 30, 2026, with SBCL 2.6.11 (released November 29, 2026). They contain FUF 5.4, SURGE 2.4, the SURGE test inputs and a notebook.
 
 **Mac.** In Terminal, enter:
 
 ```
-curl -LO https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-27.zip
-unzip surge-mac-arm64-2026-12-27.zip
+curl -LO https://bgunlp.github.io/fuf/surge-mac-arm64-2026-12-30.zip
+unzip surge-mac-arm64-2026-12-30.zip
 cd surge-mac
 ./surge
 ```
@@ -59,8 +73,8 @@ If you download the file with a browser instead, macOS may refuse to open the pr
 **Linux.** In a terminal, enter:
 
 ```
-curl -LO https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-27.zip
-unzip surge-linux-x64-2026-12-27.zip
+curl -LO https://bgunlp.github.io/fuf/surge-linux-x64-2026-12-30.zip
+unzip surge-linux-x64-2026-12-30.zip
 cd surge-linux
 ./surge
 ```
@@ -113,7 +127,7 @@ To use the Lisp prompt instead of the notebook, run `docker run --rm -it fuf sur
 ### Install from source
 
 1. Install [SBCL](https://www.sbcl.org/platform-table.html), a Common Lisp compiler. On macOS with Homebrew, use `brew install sbcl`.
-2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Either unzip [fuf54.zip]({{ "/fuf/fuf54.zip" | relative_url }}) in your home folder, or run `git clone https://github.com/melhadad/fuf.git` there. Both create a folder called `fuf`.
+2. Get the source, which is on [GitHub](https://github.com/melhadad/fuf). Either unzip [fuf54-surge24.zip]({{ "/fuf/fuf54-surge24.zip" | relative_url }}) in your home folder, or run `git clone https://github.com/melhadad/fuf.git` there. Both create a folder called `fuf`.
 3. Start `sbcl` and enter:
 
 ```lisp
@@ -121,9 +135,11 @@ To use the Lisp prompt instead of the notebook, run `docker run --rm -it fuf sur
 (asdf:initialize-source-registry
   '(:source-registry (:tree (:home "fuf"))
                      :inherit-configuration))
-(asdf:load-system :surge22)
+(asdf:load-system :surge24)
 (in-package :fug5)
 ```
+
+In SURGE 2.2 this system was called `surge22`.
 
 The first load compiles the system and prints many warnings, which you can ignore.
 
@@ -145,7 +161,7 @@ Use `uni-string` to turn an input into a sentence:
              (attribute ((lex "expensive") (cat ap)))))))
 ```
 
-The easiest way to write a new input is to start from a similar one in `fuf/surge/inputs`.
+The easiest way to write a new input is to start from a similar one in `fuf/surge/inputs`. The inputs for what is new in SURGE 2.4 are in `surge24.lisp`, and those for temporal patterns in `tpattern.lisp`.
 
 ### Test your inputs
 
@@ -167,7 +183,7 @@ If you keep tests in a file, start it with `(in-package :fug5)`. A successful te
 
 ```
 MY-TEST --> "This car is expensive."
-[Used 117 backtracking points - 32 wrong branches - 9 undos]
+[Used 173 backtracking points - 51 wrong branches - 11 undos]
 OK
 1 test run - 1 correct.
 ```
@@ -197,11 +213,11 @@ Tracing shows each step of the unification:
 Loading a test system also runs its tests:
 
 ```lisp
-(asdf:load-system :surge22-test)  ; SURGE
+(asdf:load-system :surge24-test)  ; SURGE
 (asdf:load-system :fuf54-test)    ; FUF example grammars
 ```
 
-All 646 SURGE tests pass with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
+All 3,252 SURGE tests and 551 word forms are correct with SBCL 2.6.11. A few tests of the older FUF example grammars fail.
 
 ### Use Emacs
 
@@ -215,7 +231,7 @@ CFUF is a C++ implementation of FUF by Mark Kharitonov, embedded in a Scheme int
 
 ### License
 
-FUF and SURGE are copyright 1987–2027 Michael Elhadad and released under the [MIT License](https://github.com/melhadad/fuf/blob/master/LICENSE).
+FUF and SURGE are copyright 1987–2027 Michael Elhadad and released under the [MIT License](https://github.com/melhadad/fuf/blob/main/LICENSE).
 
 ### Papers
 
